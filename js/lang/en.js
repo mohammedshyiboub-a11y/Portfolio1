@@ -40,9 +40,14 @@ window.LANG.en = {
     pT: "Projects",
     pS: "UI/UX case studies across mobile and web. See the full work on Behance.",
     p3T: "Uns – Your Companion on the Quran Journey",
-    p3D: "A complete platform for learning the Holy Quran that brings students and their sheikh into one seamless journey. It started with two in-depth interviews, a Quran student and a sheikh, and grew into 21 design decisions and 90+ screens across three distinct experiences: Guest, Student and Sheikh. The result is a memorization and review journey that feels more organized, more consistent and closer to the heart.",
+    p3D: "A complete platform for learning the Holy Quran that brings students and their sheikh into one journey, with three distinct experiences (Guest, Student and Sheikh) across 90+ screens.",
     p3Dt: "November 2026",
-    p3K: "Easy start with guest access and deferred sign-up · Daily wird with review ahead of new memorization · AI self-recitation and simplified tafsir · Empowered sheikhs with student profiles and session reports · Offline Mushaf and adhkar",
+    lP: "Problem:",
+    p3P: "Two in-depth interviews, with a Quran student and a sheikh, surfaced real challenges in three areas: memorization and review, recitation, and how sheikhs manage their students.",
+    lD: "Decision:",
+    p3Dc: "We turned them into 21 design decisions. The key ones: guest access with sign-up deferred until needed, so people see the value before committing; review ahead of new memorization, so nothing already learned is lost; and complete student profiles with session reports, so a sheikh can follow each student's progress in one place.",
+    lR: "Result:",
+    p3R: "A more organized, consistent journey from first launch to daily review, with an offline Mushaf and adhkar.",
     p1T: "Mazaq – Food delivery app",
     p1D: "A food delivery mobile experience with clear navigation and a smooth ordering journey. User-centered screens and interaction flows make browsing restaurants and placing orders easier.",
     p2T: "LearnVerse – A Smarter Way to Learn and Grow",
@@ -169,14 +174,6 @@ window.LANG.en = {
       body: "Focused bootcamp to strengthen practical design knowledge, applying user-centered thinking to interface and experience design tasks.",
     },
     {
-      hours: "63",
-      date: "Nov 2025 – Feb 2026",
-      title: "UI/UX Design Diploma",
-      org: "Creativa Innovation Hubs",
-      logo: "creativa",
-      body: "Covered user research, interviews, competitor analysis, personas, user stories, and information architecture. Practiced user flows, card sorting, wireframing, and Figma components.",
-    },
-    {
       hours: "120",
       date: "Apr 2026 – May 2026",
       title: "Flutter Mobile Development Trainee",
@@ -184,29 +181,16 @@ window.LANG.en = {
       logo: "nti",
       body: "Covered Dart, OOP, Flutter UI, state management, and MVVM. Worked with REST APIs, JSON, authentication, Git, and GitHub while building mobile app projects.",
     },
+    {
+      hours: "63",
+      date: "Nov 2025 – Feb 2026",
+      title: "UI/UX Design Diploma",
+      org: "Creativa Innovation Hubs",
+      logo: "creativa",
+      body: "Covered user research, interviews, competitor analysis, personas, user stories, and information architecture. Practiced user flows, card sorting, wireframing, and Figma components.",
+    },
   ],
   /* ---------- END: experience & training timeline ---------- */
-
-  /* ---------- START: courses & short programs ---------- */
-  courses: [
-    {
-      hours: "21",
-      date: "February 2026",
-      title: "Freelancing Program",
-      org: "Creativa Innovation Hubs, Zagazig",
-      logo: "creativa",
-      body: "Freelancing fundamentals, portfolio building, client and project management basics, LinkedIn profile optimization, and finding clients on freelance platforms.",
-    },
-    {
-      hours: "28",
-      date: "January 2026",
-      title: "Career Development Program",
-      org: "Creativa Innovation Hubs, Zagazig",
-      logo: "creativa",
-      body: "Career-readiness and professional development skills, including presenting skills and preparing for professional opportunities.",
-    },
-  ],
-  /* ---------- END: courses & short programs ---------- */
 
   /* ---------- START: skills groups (title + chips) ---------- */
   skills: [

@@ -165,12 +165,12 @@ function render() {
     for (var i = 0; i < n; i++) out += h; /* repeated so the loop never shows a gap */
     return out;
   }
-  document.getElementById("m1").innerHTML = mk(sk[0].items, 4);
-  document.getElementById("m2").innerHTML = mk(sk[1].items, 6);
+  var m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
+  if (m1) m1.innerHTML = mk(sk[0].items, 4);
+  if (m2) m2.innerHTML = mk(sk[1].items, 6);
 
   /* experience timeline, courses and skills section */
   document.getElementById("tl").innerHTML = D.experience.map(item).join("");
-  document.getElementById("courses").innerHTML = D.courses.map(item).join("");
   document.getElementById("sk").innerHTML = sk
     .map(function (g) {
       return (

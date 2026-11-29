@@ -199,10 +199,8 @@ function page(L) {
     if (!h.includes(needle)) throw new Error("Missing container #" + id);
     h = h.replace(needle, `id="${id}">${html}</div>`);
   };
-  fill("m1", chips(D.skills[0].items));
-  fill("m2", chips(row2, 6));
+  /* marquee removed: skills already have their own section */
   fill("tl", D.experience.map((x) => item(x, L, base)).join(""));
-  fill("courses", D.courses.map((x) => item(x, L, base)).join(""));
   fill(
     "sk",
     D.skills
