@@ -95,8 +95,8 @@
           <li class="mo"><a href="#home" data-i="n1"></a></li>
           <li><a href="#about" data-i="n2"></a></li>
           <li><a href="#services" data-i="n8"></a></li>
-          <li><a href="#experience" data-i="n3"></a></li>
           <li><a href="#projects" data-i="n4"></a></li>
+          <li><a href="#experience" data-i="n3"></a></li>
           <li class="mo"><a href="#skills" data-i="n5"></a></li>
           <li class="mo"><a href="#education" data-i="n6"></a></li>
           <li><a href="#contact" data-i="n7"></a></li>
@@ -299,7 +299,7 @@
         <div class="wrap stats rv">
           <div><b data-n="63" aria-label="63">0</b><span data-i="s1"></span></div>
           <div><b data-n="120" aria-label="120">0</b><span data-i="sF"></span></div>
-          <div><b data-n="2" aria-label="2">0</b><span data-i="s2"></span></div>
+          <div><b data-n="3" aria-label="3">0</b><span data-i="s2"></span></div>
           <div><b data-n="1" aria-label="1">0</b><span data-i="s3"></span></div>
         </div>
       </section>
@@ -508,34 +508,43 @@
       </section>
       <!-- ========== END: Services section (#services) ========== -->
 
-      <!-- ========== START: Experience & training section (#experience) ==========
-     Timeline and the courses grid; both are filled by main.js from the language files. -->
-      <section class="alt" id="experience">
+      <!-- ========== START: Projects section (#projects) ==========
+     Three case-study cards (Uns, LearnVerse and Mazaq) linking to Behance. -->
+      <section class="alt" id="projects">
         <div class="wrap">
           <div class="sh rv">
             <div class="num" aria-hidden="true"><b>03</b><i></i></div>
-            <h2 data-i="eT"></h2>
-            <p data-i="eS"></p>
-          </div>
-          <div class="tl" id="tl"></div>
-          <div class="sh" style="margin-top: 64px">
-            <h3 data-i="cT" style="font-size: 24px"></h3>
-          </div>
-          <div class="cols" id="courses"></div>
-        </div>
-      </section>
-      <!-- ========== END: Experience & training section (#experience) ========== -->
-
-      <!-- ========== START: Projects section (#projects) ==========
-     Two case-study cards (Mazaq and LearnVerse) linking to Behance. -->
-      <section id="projects">
-        <div class="wrap">
-          <div class="sh rv">
-            <div class="num" aria-hidden="true"><b>04</b><i></i></div>
             <h2 data-i="pT"></h2>
             <p data-i="pS"></p>
           </div>
           <div class="proj">
+            <article class="card rv uns">
+              <a
+                class="shot"
+                href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
+                target="_blank"
+                rel="noopener"
+                ><img
+                  src="{{BASE}}assets/images/project-uns.jpg"
+                  alt="{{ui:altP3}}"
+                  loading="lazy" /><span class="vw" data-i="pV"></span
+              ></a>
+              <div class="pb">
+                <div class="pt" data-t="2"></div>
+                <p class="pdt" data-i="p3Dt"></p>
+                <h3 data-i="p3T"></h3>
+                <p data-i="p3D"></p>
+                <p class="pk"><b data-i="pKl"></b> <span data-i="p3K"></span></p>
+                <p class="prole"><span data-i="pRl"></span><b data-i="pRv"></b></p>
+                <a
+                  class="btn pri"
+                  href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
+                  target="_blank"
+                  rel="noopener"
+                  data-i="pB"
+                ></a>
+              </div>
+            </article>
             <article class="card rv">
               <a
                 class="shot"
@@ -615,6 +624,24 @@
         </div>
       </section>
       <!-- ========== END: Projects section (#projects) ========== -->
+
+      <!-- ========== START: Experience & training section (#experience) ==========
+     Timeline and the courses grid; both are filled by main.js from the language files. -->
+      <section id="experience">
+        <div class="wrap">
+          <div class="sh rv">
+            <div class="num" aria-hidden="true"><b>04</b><i></i></div>
+            <h2 data-i="eT"></h2>
+            <p data-i="eS"></p>
+          </div>
+          <div class="tl" id="tl"></div>
+          <div class="sh" style="margin-top: 64px">
+            <h3 data-i="cT" style="font-size: 24px"></h3>
+          </div>
+          <div class="cols" id="courses"></div>
+        </div>
+      </section>
+      <!-- ========== END: Experience & training section (#experience) ========== -->
 
       <!-- ========== START: Skills section (#skills) ==========
      Skill groups with chips; filled by main.js from the language files. -->

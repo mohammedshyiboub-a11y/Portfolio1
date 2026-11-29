@@ -27,7 +27,7 @@ window.LANG.en = {
     aT: "About me",
     aP: "UI/UX designer focused on user research, interviews and competitor analysis, turning findings into clear user flows, wireframes and Figma prototypes. A Front-End and Flutter background helps me design interfaces that are practical to build.",
     fL: "Location",
-    fLv: "Minya Al Qamh, Sharqia Governorate, Egypt",
+    fLv: "Cairo, Egypt",
     fR: "Focus",
     fRv: "UI/UX Design",
     fT: "Also",
@@ -39,6 +39,10 @@ window.LANG.en = {
     cT: "Courses & short programs",
     pT: "Projects",
     pS: "UI/UX case studies across mobile and web. See the full work on Behance.",
+    p3T: "Uns – Your Companion on the Quran Journey",
+    p3D: "A complete platform for learning the Holy Quran that brings students and their sheikh into one seamless journey. It started with two in-depth interviews, a Quran student and a sheikh, and grew into 21 design decisions and 90+ screens across three distinct experiences: Guest, Student and Sheikh. The result is a memorization and review journey that feels more organized, more consistent and closer to the heart.",
+    p3Dt: "November 2026",
+    p3K: "Easy start with guest access and deferred sign-up · Daily wird with review ahead of new memorization · AI self-recitation and simplified tafsir · Empowered sheikhs with student profiles and session reports · Offline Mushaf and adhkar",
     p1T: "Mazaq – Food delivery app",
     p1D: "A food delivery mobile experience with clear navigation and a smooth ordering journey. User-centered screens and interaction flows make browsing restaurants and placing orders easier.",
     p2T: "LearnVerse – A Smarter Way to Learn and Grow",
@@ -133,6 +137,7 @@ window.LANG.en = {
     thL: "Switch to light mode",
     thD: "Switch to dark mode",
     altPhoto: "Mohammed Shyiboub Hedhed, UI/UX designer",
+    altP3: "Uns Quran learning app UI/UX screens",
     altP1: "Mazaq food delivery app UI/UX screens",
     altP2: "LearnVerse e-learning website and student dashboard UI/UX",
   },
@@ -251,6 +256,7 @@ window.LANG.en = {
   projectTags: [
     ["Mobile app", "Case study", "UI/UX", "Food delivery"],
     ["Website", "Dashboard", "Case study", "42 pages"],
+    ["Mobile app", "Case study", "UI/UX", "90+ screens"],
   ],
   /* ---------- END: project tags ---------- */
 

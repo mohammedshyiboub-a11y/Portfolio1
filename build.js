@@ -79,8 +79,8 @@ function seoHead(L) {
       sameAs: cfg.sameAs,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Minya Al Qamh",
-        addressRegion: "Sharqia",
+        addressLocality: "Cairo",
+        addressRegion: "Cairo Governorate",
         addressCountry: "EG",
       },
       knowsAbout: knows,
@@ -104,6 +104,15 @@ function seoHead(L) {
       isPartOf: { "@id": url[L] + "#website" },
       mainEntity: { "@id": personId },
       primaryImageOfPage: img,
+    },
+    {
+      "@type": "CreativeWork",
+      name: d.p3T,
+      datePublished: "2026-11",
+      description: d.p3D,
+      inLanguage: L,
+      author: { "@id": personId },
+      url: "https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience",
     },
     {
       "@type": "CreativeWork",

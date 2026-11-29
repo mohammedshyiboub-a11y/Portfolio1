@@ -3472,3 +3472,9 @@ footer .wrap {
 .proj .card:hover .shot img {
   transform: none;
 }
+
+/* Uns cover: the artwork fills the whole image area edge to edge (no side bars) */
+.proj .uns .shot,
+.proj .uns .shot { aspect-ratio: 5120 / 3920; }
+@media (max-width: 860px) { .proj .uns .shot { aspect-ratio: 5120 / 3920; } }
+.proj .uns .shot img { object-fit: cover; }
