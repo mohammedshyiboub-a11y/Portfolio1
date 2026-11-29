@@ -131,7 +131,7 @@ window.LANG.ar = {
     fE: "بريدك الإلكتروني",
     fM: "رسالتك",
     fNp: "اسمك",
-    fEp: "you@example.com",
+    fEp: "name@gmail.com",
     fMp: "حدثني عن مشروعك أو الفرصة المتاحة",
     fS: "إرسال الرسالة",
     fOk: "جارٍ فتح تطبيق البريد. إذا لم يُفتح، راسلني مباشرة على mohammedshyiboub@gmail.com.",

@@ -131,7 +131,7 @@ window.LANG.en = {
     fE: "Email",
     fM: "Message",
     fNp: "Your name",
-    fEp: "you@example.com",
+    fEp: "name@gmail.com",
     fMp: "Tell me about your project or opportunity",
     fS: "Send message",
     fOk: "Opening your mail app. If it doesn’t open, email me directly at mohammedshyiboub@gmail.com.",
