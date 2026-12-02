@@ -47,6 +47,31 @@ const esc = (t) =>
     .replace(/"/g, "&quot;");
 const url = { en: site + "/", ar: site + "/ar/" };
 
+/* ----- real pixel size of a JPEG, so the declared size always matches the file ----- */
+function jpegSize(rel) {
+  const b = fs.readFileSync(path.join(ROOT, rel));
+  let i = 2;
+  while (i < b.length) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc)
+      return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error("Cannot read size of " + rel);
+}
+const PROFILE_IMG = "assets/images/profile.jpg";
+const profileSize = jpegSize(PROFILE_IMG);
+/* the three projects exactly as they appear on the page (same order, same image, same link) */
+const PROJECTS = [
+  { k: "p3", tag: 2, img: "assets/images/project-uns.jpg", alt: "altP3", date: "2026-11",
+    link: "https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience" },
+  { k: "p2", tag: 1, img: "assets/images/project-learnverse.jpg", alt: "altP2", date: "2026-11",
+    link: "https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow" },
+  { k: "p1", tag: 0, img: "assets/images/project-mazaq.jpg", alt: "altP1",
+    link: "https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study" },
+];
+
 /* ----- same markup as main.js (item / marquee / skills / tags) ----- */
 function item(x, L, base) {
   const hoursLabel = L === "ar" ? " ساعة" : " hours";
@@ -63,7 +88,17 @@ function seoHead(L) {
     d = D.ui,
     c = cfg[L],
     other = L === "en" ? "ar" : "en";
-  const img = site + "/assets/images/profile.jpg";
+  const img = site + "/" + PROFILE_IMG;
+  const imgObj = {
+    "@type": "ImageObject",
+    "@id": url[L] + "#photo",
+    url: img,
+    contentUrl: img,
+    width: profileSize.w,
+    height: profileSize.h,
+    caption: d.altPhoto,
+    inLanguage: L,
+  };
   const knows = [].concat(D.skills[0].items, D.tech[0].items, D.tech[1].items);
   const personId = url.en + "#person";
   const graph = [
@@ -75,7 +110,7 @@ function seoHead(L) {
       jobTitle: L === "ar" ? "مصمم UI/UX" : "UI/UX Designer",
       description: c.description,
       url: url[L],
-      image: img,
+      image: imgObj,
       sameAs: cfg.sameAs,
       address: {
         "@type": "PostalAddress",
@@ -103,34 +138,35 @@ function seoHead(L) {
       inLanguage: L,
       isPartOf: { "@id": url[L] + "#website" },
       mainEntity: { "@id": personId },
-      primaryImageOfPage: img,
+      primaryImageOfPage: { "@id": url[L] + "#photo" },
     },
-    {
-      "@type": "CreativeWork",
-      name: d.p3T,
-      datePublished: "2026-11",
-      description: d.p3D,
-      inLanguage: L,
-      author: { "@id": personId },
-      url: "https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience",
-    },
-    {
-      "@type": "CreativeWork",
-      name: d.p2T,
-      datePublished: "2026-11",
-      description: d.p2D,
-      inLanguage: L,
-      author: { "@id": personId },
-      url: "https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow",
-    },
-    {
-      "@type": "CreativeWork",
-      name: d.p1T,
-      description: d.p1D,
-      inLanguage: L,
-      author: { "@id": personId },
-      url: "https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study",
-    },
+    ...PROJECTS.map((p) => {
+      const sz = jpegSize(p.img),
+        src = site + "/" + p.img;
+      const o = {
+        "@type": "CreativeWork",
+        "@id": url[L] + "#" + p.k,
+        name: d[p.k + "T"],
+        description: d[p.k + "D"],
+        inLanguage: L,
+        image: {
+          "@type": "ImageObject",
+          url: src,
+          contentUrl: src,
+          width: sz.w,
+          height: sz.h,
+          caption: d[p.alt],
+        },
+        thumbnailUrl: src,
+        keywords: LANG[L].projectTags[p.tag].join(", "),
+        author: { "@id": personId },
+        creator: { "@id": personId },
+        url: p.link,
+        mainEntityOfPage: p.link,
+      };
+      if (p.date) o.datePublished = p.date;
+      return o;
+    }),
   ];
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
     /</g,
@@ -154,13 +190,15 @@ function seoHead(L) {
     `<meta property="og:locale" content="${c.ogLocale}">`,
     `<meta property="og:locale:alternate" content="${cfg[other].ogLocale}">`,
     `<meta property="og:image" content="${img}">`,
-    `<meta property="og:image:width" content="520">`,
-    `<meta property="og:image:height" content="520">`,
+    `<meta property="og:image:width" content="${profileSize.w}">`,
+    `<meta property="og:image:height" content="${profileSize.h}">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
     `<meta property="og:image:alt" content="${esc(d.altPhoto)}">`,
     `<meta name="twitter:card" content="summary">`,
     `<meta name="twitter:title" content="${esc(c.title)}">`,
     `<meta name="twitter:description" content="${esc(c.description)}">`,
     `<meta name="twitter:image" content="${img}">`,
+    `<meta name="twitter:image:alt" content="${esc(d.altPhoto)}">`,
     `<link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">`,
     `<link rel="icon" href="{{BASE}}assets/favicon-48.png" type="image/png" sizes="48x48">`,
     `<link rel="apple-touch-icon" href="{{BASE}}assets/apple-touch-icon.png">`,
@@ -253,15 +291,20 @@ fs.writeFileSync(path.join(ROOT, "ar/index.html"), page("ar"));
 
 const today = new Date().toISOString().slice(0, 10);
 const alt = (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url[l]}"/>`;
+const imgTag = (l) =>
+  [{ f: PROFILE_IMG, t: LANG[l].ui.altPhoto }]
+    .concat(PROJECTS.map((p) => ({ f: p.img, t: LANG[l].ui[p.alt] })))
+    .map((x) => `    <image:image>\n      <image:loc>${site}/${x.f}</image:loc>\n      <image:title>${esc(x.t)}</image:title>\n    </image:image>`)
+    .join("\n");
 const sm = ["en", "ar"]
   .map(
     (l) =>
-      `  <url>\n    <loc>${url[l]}</loc>\n    <lastmod>${today}</lastmod>\n${alt("en")}\n${alt("ar")}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url.en}"/>\n  </url>`,
+      `  <url>\n    <loc>${url[l]}</loc>\n    <lastmod>${today}</lastmod>\n${alt("en")}\n${alt("ar")}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url.en}"/>\n${imgTag(l)}\n  </url>`,
   )
   .join("\n");
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sm}\n</urlset>\n`,
 );
 fs.writeFileSync(
   path.join(ROOT, "robots.txt"),

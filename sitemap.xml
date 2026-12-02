@@ -1,17 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/"/>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/profile.jpg</image:loc>
+      <image:title>Mohammed Shyiboub Hedhed, UI/UX designer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-uns.jpg</image:loc>
+      <image:title>Uns Quran learning app UI/UX screens</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-learnverse.jpg</image:loc>
+      <image:title>LearnVerse e-learning website and student dashboard UI/UX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-mazaq.jpg</image:loc>
+      <image:title>Mazaq food delivery app UI/UX screens</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/ar/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammedshyiboub-a11y.github.io/Portfolio1/"/>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/profile.jpg</image:loc>
+      <image:title>محمد شيبوب هدهد، مصمم UI/UX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-uns.jpg</image:loc>
+      <image:title>شاشات تصميم UI/UX لتطبيق أُنس لتعلّم القرآن الكريم</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-learnverse.jpg</image:loc>
+      <image:title>تصميم UI/UX لموقع LearnVerse ولوحة تحكم الطالب</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohammedshyiboub-a11y.github.io/Portfolio1/assets/images/project-mazaq.jpg</image:loc>
+      <image:title>شاشات تصميم UI/UX لتطبيق مذاق لتوصيل الطعام</image:title>
+    </image:image>
   </url>
 </urlset>
