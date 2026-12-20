@@ -169,7 +169,6 @@ html.go .hx-cur{animation:hxUp .5s 2.8s forwards,hxCur 12s 3s ease-in-out infini
   .fd-e,.fd-f,.fd-g,.sel,.cur.c2{display:none}
 }
 @media(max-width:520px){.fd{opacity:.34}.cur{display:none}}
-@media(prefers-reduced-motion:reduce){.fd *,.sel,.cur,.hx *{animation-duration:.01s!important;animation-iteration-count:1!important}.fd .dr{stroke-dashoffset:0}}
 
 /* =====================================================================
    PORTFOLIO (#projects): a Figma canvas with artboards
@@ -294,4 +293,46 @@ html[lang="ar"] .ncap .cp h4{font-family:"PlexAR",sans-serif;font-weight:700}
 .fd-g{--fd:6.5s;--fx:-20px;--fy:6px;--fr:0deg;animation-delay:-1s}
 @keyframes fdFloat{0%,100%{translate:0 0;rotate:0deg}33%{translate:var(--fx) var(--fy);rotate:var(--fr)}66%{translate:calc(var(--fx) * -.6) calc(var(--fy) * -.8);rotate:calc(var(--fr) * -.7)}}
 .fgbg .fd,.fgbg .sel,.fgbg .cur{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){.fd{animation:none}}
+
+/* =====================================================================
+   v14: everything centred (desktop + phone) incl. buttons, contact, footer
+   ===================================================================== */
+.case .body{text-align:center;justify-items:center;align-items:center}
+.case .body>*{margin-inline:auto}
+.case .d,.case h3{text-align:center;margin-inline:auto}
+.case dl>div{text-align:center}
+.case .foot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.case .tags,.case .chips,.xp-tags,.chips{justify-content:center}
+.btn,.nav-cta,.copy,.totop,.badge{justify-content:center;text-align:center}
+.cta,.role-row{display:flex;flex-wrap:wrap;justify-content:center}
+.card,.sv,.skg,.xp,.xp-top,.xp-props>div,.xp-body{text-align:center}
+.xp-top{justify-content:center;flex-direction:column;align-items:center}
+.xp-tags{justify-content:center}
+.xp-bar{justify-content:center}
+.proc li,.ach>*,.edu li,.facts>div{text-align:center}
+.contact .sh{justify-items:center;text-align:center}
+.ct{justify-items:center}
+.ct-l{justify-items:center;justify-self:center;width:100%;text-align:center}
+.mail{justify-content:center;text-align:center;gap:14px}
+.soc{justify-content:center;justify-items:center;margin-inline:auto}
+.soc a{justify-content:center;text-align:center}
+.cvb{margin-inline:auto}
+.fm{text-align:center;justify-self:center;width:100%}
+.fm h3,.fm label>span{text-align:center;display:block}
+.fm .btn.pri{margin-inline:auto;display:flex}
+#fst{text-align:center}
+.foot-in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+footer p,footer a{text-align:center}
+@media(max-width:560px){.btn,.cta .btn{width:100%}}
+.soc{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;padding:0;margin-inline:auto}
+.soc li{list-style:none;flex:0 1 auto}
+.soc a{height:auto;white-space:nowrap}
+@media(max-width:560px){.soc li{flex:1 1 100%}.soc a{width:100%}}
+.case .top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;text-align:center}
+.case .pt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.case .pdr{display:grid;justify-items:center;text-align:center;width:100%}
+.case .pdr dt,.case .pdr dd{text-align:center;margin-inline:auto}
+.case .prole{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;text-align:center}
+.ct{align-items:center}
+.case .body .top{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;gap:8px}
+.case .body .top>*{margin:0!important;margin-inline:auto!important}

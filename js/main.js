@@ -281,11 +281,12 @@
       var n = fm.fn.value.trim(),
         em = fm.fe.value.trim(),
         m = fm.fm.value.trim();
-      location.href =
-        "mailto:mohammedshyiboub@gmail.com?subject=" +
+      var gm =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=mohammedshyiboub@gmail.com&su=" +
         encodeURIComponent(fm.getAttribute("data-subj") + n) +
         "&body=" +
         encodeURIComponent(m + "\n\n— " + n + "\n" + em);
+      if (!window.open(gm, "_blank", "noopener")) location.href = gm;
       $("#fst").textContent = fm.getAttribute("data-ok");
     });
 

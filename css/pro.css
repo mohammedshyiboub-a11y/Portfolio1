@@ -77,7 +77,6 @@ html[lang="ar"] .ntt span{font-family:"PlexAR",sans-serif;font-weight:700}
 .nb-bot{position:relative;align-self:stretch;display:flex;align-items:center;gap:16px;font:500 .8rem var(--mono);color:var(--tx2);direction:ltr}
 .nb-bot b{color:var(--lime);font-weight:500}.nb-bot .in-line{flex:1;height:2px;background:rgba(243,238,233,.14);position:relative}
 .nb-bot .in-line i{position:absolute;inset:0;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-@media(prefers-reduced-motion:reduce){.nf{animation:none}}
 
 /* ===== services as a live Figma file ===== */
 .fsc{opacity:0;transition:opacity .3s}.fsc.on{opacity:1}
@@ -139,7 +138,6 @@ html[lang="ar"] .pp h3{font-family:"PlexAR",sans-serif;font-weight:700}
 .arch{box-shadow:var(--shadow)}
 .arch::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-130%);animation:pSweep 7s ease-in-out infinite}
 @keyframes pSweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
-@media(prefers-reduced-motion:reduce){.portrait,.arch::before{animation:none}}
 
 
 /* =====================================================================

@@ -33,7 +33,7 @@ setInterval(function(){if(vis&&Date.now()>pause)pick((cur_i+1)%ly.length,true)},
 })();
 
 /* hero background drawings follow the pointer (and drift with scroll) at different depths */
-(function(){var h=document.querySelector(".hero"),g=h&&h.querySelector(".fgbg");if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(function(){var h=document.querySelector(".hero"),g=h&&h.querySelector(".fgbg");if(!g)return;
 var items=[].slice.call(g.querySelectorAll(".fd,.sel")),depth=items.map(function(_,i){return(i%3+1)*7*(i%2?-1:1)}),px=0,py=0,sy=0,busy=false;
 function paint(){busy=false;items.forEach(function(el,i){el.style.transform="translate3d("+(px*depth[i]).toFixed(1)+"px,"+(py*depth[i]+sy*(i%2?.05:-.05)).toFixed(1)+"px,0)"})}
 function ask(){if(!busy){busy=true;requestAnimationFrame(paint)}}
