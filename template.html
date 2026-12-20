@@ -35,7 +35,7 @@
             d.classList.remove("intro-on");
             d.classList.add("go");
           },
-          play ? 9000 : 1800,
+          play ? 10800 : 1800,
         );
       })();
     </script>
@@ -51,6 +51,7 @@
 
     <link rel="stylesheet" href="{{BASE}}css/site.css" />
     <link rel="stylesheet" href="{{BASE}}css/pro.css" />
+    <link rel="stylesheet" href="{{BASE}}css/v13.css" />
 
     <noscript
       ><style>
@@ -207,7 +208,7 @@
     <div class="intro" id="intro" aria-hidden="true" data-s="0">
       <div class="in-lime"></div>
       <div class="nb">
-        <div class="nb-top"><img src="{{BASE}}assets/logo.svg" alt="" width="40" height="40" /><span data-i="iT"></span></div>
+        <div class="nb-top"><img src="{{BASE}}assets/logo.svg" alt="" width="40" height="40" /><span data-i="iT"></span><span class="in-tc" id="inTc">00:00 / 00:08</span></div>
         <button class="in-skip" id="inSkip" type="button" data-i="iSkip"></button>
         <div class="nb-mid">
           <div class="nb-lab"><span>Frame / Services</span><em>400 × 250</em></div>
@@ -222,7 +223,12 @@
             <div class="nn"><span class="nn-r" data-i="role"></span><b>{{NAME_PLAIN}}</b></div>
             <div class="ncur"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z" fill="#c8ff3d" stroke="#140f1f" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Mohammed</span></div>
           </div>
-          <div class="ntt"><span data-i="v1T"></span><span data-i="v2T"></span><span data-i="v3T"></span><span data-i="v4T"></span></div>
+          <div class="ncap" aria-hidden="true">
+            <div class="cp"><b>01</b><h4 data-i="v1T"></h4><p data-i="v1D"></p></div>
+            <div class="cp"><b>02</b><h4 data-i="v2T"></h4><p data-i="v2D"></p></div>
+            <div class="cp"><b>03</b><h4 data-i="v3T"></h4><p data-i="v3D"></p></div>
+            <div class="cp"><b>04</b><h4 data-i="v4T"></h4><p data-i="v4D"></p></div>
+          </div>
         </div>
         <div class="nb-bot"><b id="inCount">01 / 04</b><div class="in-line"><i id="inLine"></i></div></div>
       </div>
@@ -237,12 +243,12 @@
     <!-- ========== START: Header (floating pill) ========== -->
     <header class="nav" id="nav">
       <a href="#home" class="brand"
-        ><img class="blogo" src="{{BASE}}assets/logo.svg" alt="" width="44" height="44" decoding="async" /><span class="brand-t" data-i="brand"></span
+        ><span class="blogo" aria-hidden="true"></span><span class="brand-t" data-i="brand"></span
       ></a>
       <nav class="links" aria-label="Primary">
+        <a href="#projects" data-i="n4"></a>
         <a href="#about" data-i="n2"></a>
         <a href="#services" data-i="n8"></a>
-        <a href="#projects" data-i="n4"></a>
         <a href="#experience" data-i="n3"></a>
         <a href="#skills" data-i="n5"></a>
         <a href="#contact" data-i="n7"></a>
@@ -286,9 +292,9 @@
     <nav class="menu" id="menu" aria-label="Menu">
       <ol>
         <li><a href="#home"><b>01</b><span data-i="n1"></span></a></li>
-        <li><a href="#about"><b>02</b><span data-i="n2"></span></a></li>
-        <li><a href="#services"><b>03</b><span data-i="n8"></span></a></li>
-        <li><a href="#projects"><b>04</b><span data-i="n4"></span></a></li>
+        <li><a href="#projects"><b>02</b><span data-i="n4"></span></a></li>
+        <li><a href="#about"><b>03</b><span data-i="n2"></span></a></li>
+        <li><a href="#services"><b>04</b><span data-i="n8"></span></a></li>
         <li><a href="#experience"><b>05</b><span data-i="n3"></span></a></li>
         <li><a href="#skills"><b>06</b><span data-i="n5"></span></a></li>
         <li><a href="#education"><b>07</b><span data-i="n6"></span></a></li>
@@ -310,15 +316,52 @@
         <div class="hero-bg" aria-hidden="true">
           <i class="glow g1"></i><i class="glow g2"></i>
           <div class="gl"></div>
-          <i class="shp s-ring"></i><i class="shp s-plus"></i><i class="shp s-sq"></i><i class="shp s-dot"></i><i class="shp s-ring2"></i><i class="shp s-tri"></i>
           <div class="spot"></div>
+          <!-- animated Figma drawings -->
+          <div class="fgbg">
+            <svg class="fd fd-a" viewBox="0 0 240 172"><text x="2" y="11" class="fd-t">Login / 390×844</text><rect class="dr" pathLength="1" x="2" y="20" width="236" height="148" rx="12"/><circle class="dr" pathLength="1" cx="28" cy="48" r="9"/><path class="dr" pathLength="1" d="M48 43h96M48 54h62"/><rect class="dr" pathLength="1" x="18" y="72" width="204" height="24" rx="8"/><rect class="dr" pathLength="1" x="18" y="104" width="204" height="24" rx="8"/><rect class="fl" x="18" y="136" width="204" height="24" rx="12"/><g class="hd"><rect x="-1" y="17" width="6" height="6"/><rect x="235" y="17" width="6" height="6"/><rect x="-1" y="165" width="6" height="6"/><rect x="235" y="165" width="6" height="6"/></g></svg>
+            <svg class="fd fd-b" viewBox="0 0 260 170"><text x="2" y="11" class="fd-t">Dashboard / 1440</text><rect class="dr" pathLength="1" x="2" y="20" width="256" height="148" rx="12"/><path class="dr" pathLength="1" d="M2 46h256M62 46v122"/><path class="dr" pathLength="1" d="M14 64h34M14 78h26M14 92h30"/><rect class="fl2" x="76" y="58" width="52" height="30" rx="7"/><rect class="fl2" x="136" y="58" width="52" height="30" rx="7"/><rect class="fl2" x="196" y="58" width="52" height="30" rx="7"/><rect class="bar" x="80" y="138" width="14" height="22" rx="3"/><rect class="bar b2" x="102" y="126" width="14" height="34" rx="3"/><rect class="bar b3" x="124" y="112" width="14" height="48" rx="3"/><rect class="bar b4" x="146" y="130" width="14" height="30" rx="3"/><path class="dr" pathLength="1" d="M178 148l20-24 18 12 24-34"/><g class="hd"><rect x="-1" y="17" width="6" height="6"/><rect x="255" y="17" width="6" height="6"/><rect x="-1" y="165" width="6" height="6"/><rect x="255" y="165" width="6" height="6"/></g></svg>
+            <svg class="fd fd-c" viewBox="0 0 280 150"><path class="hl dr" pathLength="1" d="M20 112C48 8 120 8 148 70S236 128 262 36"/><path class="hl2" d="M20 112L48 62M148 70l-24 30M148 70l24-30M262 36l-20 20"/><g class="an"><rect x="14" y="106" width="12" height="12"/><rect x="256" y="30" width="12" height="12"/><circle cx="148" cy="70" r="6"/></g><g class="cp"><circle cx="48" cy="62" r="3.5"/><circle cx="124" cy="100" r="3.5"/><circle cx="172" cy="40" r="3.5"/><circle cx="242" cy="56" r="3.5"/></g></svg>
+            <svg class="fd fd-d" viewBox="0 0 200 120"><g class="cmp"><path d="M14 10l9 9-9 9-9-9z"/></g><text x="34" y="24" class="fd-t">Button / Primary</text><rect class="dr" pathLength="1" x="2" y="42" width="110" height="38" rx="19"/><rect class="fl" x="2" y="42" width="110" height="38" rx="19"/><path class="dr tx" pathLength="1" d="M30 61h54"/><rect class="dr" pathLength="1" x="128" y="48" width="58" height="26" rx="13"/><circle class="knob" cx="141" cy="61" r="9"/><rect class="dr" pathLength="1" x="2" y="94" width="20" height="20" rx="6"/><path class="dr tx" pathLength="1" d="M7 104l4 4 7-8"/><path class="dr tx" pathLength="1" d="M34 104h70"/></svg>
+            <svg class="fd fd-e" viewBox="0 0 170 70"><circle class="sw s1" cx="18" cy="22" r="14"/><circle class="sw s2" cx="52" cy="22" r="14"/><circle class="sw s3" cx="86" cy="22" r="14"/><circle class="sw s4" cx="120" cy="22" r="14"/><text x="2" y="62" class="fd-t">#C8FF3D · #7C5CFF · #140F1F</text></svg>
+            <svg class="fd fd-f" viewBox="0 0 150 110"><text x="4" y="76" class="aa">Aa</text><path class="dr" pathLength="1" d="M0 30h150M0 80h150M0 96h150"/><text x="4" y="106" class="fd-t">Inter · 700 / 64</text></svg>
+            <svg class="fd fd-g" viewBox="0 0 160 40"><path class="dr" pathLength="1" d="M4 20h152M4 12v16M156 12v16"/><rect x="62" y="9" width="36" height="22" rx="11" class="pill"/><text x="80" y="24" text-anchor="middle" class="fd-t m">24</text></svg>
+            <i class="sel"></i>
+            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Mohammed</em></span>
+            <span class="cur c2"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Developer</em></span>
+          </div>
         </div>
 
         <div class="wrap hero-in">
-          <div class="hero-copy">
-            <div class="avail hin" style="--d: 0" role="status">
-              <i aria-hidden="true"></i><span data-i="av"></span>
+          <div class="avail hin" style="--d: 0" role="status">
+            <i aria-hidden="true"></i><span data-i="av"></span>
+          </div>
+
+          <div class="hero-art hin" style="--d: 2">
+            <div class="portrait hx" id="portrait">
+              <div class="hx-label" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <b>Mohammed</b><em data-i="role"></em>
+              </div>
+              <div class="hx-box">
+                <i class="hx-ol" aria-hidden="true"></i>
+                <i class="hx-h h1"></i><i class="hx-h h2"></i><i class="hx-h h3"></i><i class="hx-h h4"></i>
+                <div class="hx-photo">
+                  <img class="base" src="{{BASE}}assets/images/profile.jpg" alt="" width="800" height="800" decoding="async" aria-hidden="true" />
+                  <img class="col" src="{{BASE}}assets/images/profile.jpg" alt="{{ui:altPhoto}}" width="800" height="800" fetchpriority="high" decoding="async" />
+                  <i class="hx-grid" aria-hidden="true"></i>
+                  <i class="hx-scan" aria-hidden="true"></i>
+                </div>
+                <span class="hx-dim" aria-hidden="true">320 × 400</span>
+              </div>
+              <div class="hx-chip c1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-i="hxA"></span></div>
+              <div class="hx-chip c2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span data-i="hxP"></span></div>
+              <div class="hx-chip c3" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg><span data-i="hxC"></span></div>
+              <span class="hx-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 3l16 8-7 2-2 7z"/></svg><em data-i="curTag"></em></span>
             </div>
+          </div>
+
+          <div class="hero-copy">
             <h1 class="name" aria-label="{{ui:name}}">{{NAME}}</h1>
             <div class="role-row hin" style="--d: 4">
               <span class="role" data-i="role"></span>
@@ -341,45 +384,6 @@
                   <use href="#i-dl" /></svg
                 ><span class="t-l" data-i="dCV"></span><span class="t-s" data-i="dCVs"></span
               ></a>
-            </div>
-          </div>
-
-          <div class="hero-art hin" style="--d: 3">
-            <div class="portrait" id="portrait">
-              <i class="pa-ring" aria-hidden="true"></i>
-              <div class="arch">
-                <img
-                  src="{{BASE}}assets/images/profile.jpg"
-                  alt="{{ui:altPhoto}}"
-                  width="800"
-                  height="800"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <span class="stk s1">Figma</span>
-              <span class="stk s2" data-i="fl4"></span>
-              <span class="stk s3" data-i="fl3"></span>
-              <div class="ftag" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-cursor" /></svg>
-                <span data-i="curTag"></span>
-              </div>
-              <div class="pcard" aria-hidden="true"><span class="pc-i"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-trophy"/></svg></span><span class="pc-t"><b data-i="gK"></b><em data-i="gT"></em></span></div>
-              <a class="badge" href="#projects" aria-label="{{ui:c1}}">
-                <svg class="badge-t" viewBox="0 0 120 120" aria-hidden="true">
-                  <defs>
-                    <path id="bc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
-                  </defs>
-                  <text>
-                    <textPath href="#bc" startOffset="0">
-                      UI/UX • FIGMA • RESEARCH • PROTOTYPE •
-                    </textPath>
-                  </text>
-                </svg>
-                <span class="badge-i"
-                  ><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-ne" /></svg
-                ></span>
-              </a>
             </div>
           </div>
         </div>
@@ -418,114 +422,18 @@
       </div>
       <!-- ========== END: Skills marquee ========== -->
 
-      <!-- ========== START: About (#about) ========== -->
-      <section id="about">
-        <div class="wrap">
-          <div class="sh rv">
-            <p class="kick"><b>01</b><i></i><span>08</span></p>
-            <h2 data-i="aT"></h2>
-          </div>
-          <div class="about">
-            <p class="about-p rv" data-i="aP"></p>
-            <dl class="facts rv">
-              <div>
-                <dt data-i="fL"></dt>
-                <dd data-i="fLv"></dd>
-              </div>
-              <div>
-                <dt data-i="fR"></dt>
-                <dd data-i="fRv"></dd>
-              </div>
-              <div>
-                <dt data-i="fT"></dt>
-                <dd data-i="fTv"></dd>
-              </div>
-              <div>
-                <dt data-i="fG"></dt>
-                <dd data-i="fGv"></dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-      <!-- ========== END: About ========== -->
-
-      <!-- ========== START: Services (#services) ========== -->
-      <section id="services" class="sec-alt">
-        <div class="wrap">
-          <div class="sh rv">
-            <p class="kick"><b>02</b><i></i><span>08</span></p>
-            <h2 data-i="vT"></h2>
-            <p class="sub" data-i="vS"></p>
-          </div>
-
-          <div class="fig" id="fig">
-            <div class="fg-bar"><i></i><i></i><i></i><span>Services.fig</span><em>100%</em></div>
-            <div class="fg-body">
-              <div class="fg-layers" role="tablist"><p>Layers</p><button class="ly on" type="button" role="tab" aria-selected="true" data-k="1"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v1T"></b><em>01</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="2"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v2T"></b><em>02</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="3"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v3T"></b><em>03</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="4"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v4T"></b><em>04</em></button></div>
-              <div class="fg-canvas"><div class="fg-lab" id="fgLab"></div><div class="fg-art"><i class="nh h1"></i><i class="nh h2"></i><i class="nh h3"></i><i class="nh h4"></i><svg viewBox="0 0 400 250" aria-hidden="true"><g class="fsc f1"><rect class="ln" x="150" y="12" width="100" height="226" rx="18"/><path class="ln" d="M185 24h30"/><rect class="bx" x="160" y="38" width="80" height="48" rx="8"/><path class="ln tx" d="M162 104h60M162 116h40M162 128h52"/><rect class="bx" x="160" y="142" width="38" height="38" rx="8"/><rect class="bx" x="202" y="142" width="38" height="38" rx="8"/><rect class="ac" x="162" y="196" width="76" height="24" rx="12"/></g><g class="fsc f2"><rect class="ln" x="40" y="14" width="320" height="222" rx="12"/><path class="ln" d="M40 44h320"/><circle class="ac" cx="56" cy="29" r="3.5"/><rect class="bx" x="56" y="58" width="170" height="74" rx="8"/><path class="ln tx" d="M244 72h96M244 86h70M244 100h84"/><rect class="ac" x="244" y="112" width="62" height="20" rx="10"/><rect class="bx" x="56" y="148" width="88" height="70" rx="8"/><rect class="bx" x="156" y="148" width="88" height="70" rx="8"/><rect class="bx" x="256" y="148" width="88" height="70" rx="8"/></g><g class="fsc f3"><rect class="ln" x="30" y="14" width="340" height="222" rx="12"/><path class="ln" d="M96 14v222"/><path class="ln tx" d="M46 38h34M46 56h26M46 74h30"/><rect class="bx" x="110" y="30" width="76" height="42" rx="8"/><rect class="bx" x="194" y="30" width="76" height="42" rx="8"/><rect class="bx" x="278" y="30" width="76" height="42" rx="8"/><rect class="ac bar" x="116" y="168" width="16" height="50" rx="3"/><rect class="ac bar" x="142" y="148" width="16" height="70" rx="3"/><rect class="ac bar" x="168" y="124" width="16" height="94" rx="3"/><rect class="ac bar" x="194" y="156" width="16" height="62" rx="3"/><rect class="ac bar" x="220" y="108" width="16" height="110" rx="3"/><path class="ln" d="M262 206l24-30 22 14 24-44 22 22"/></g><g class="fsc f4"><rect class="bx" x="20" y="30" width="78" height="44" rx="10"/><rect class="bx" x="112" y="30" width="78" height="44" rx="10"/><rect class="bx" x="204" y="30" width="78" height="44" rx="10"/><rect class="ac" x="296" y="30" width="84" height="44" rx="10"/><path class="ln" d="M98 52h14M190 52h14M282 52h14"/><text x="59" y="56" text-anchor="middle" class="tt">Research</text><text x="151" y="56" text-anchor="middle" class="tt">Define</text><text x="243" y="56" text-anchor="middle" class="tt">Design</text><text x="338" y="56" text-anchor="middle" class="tt d">Deliver</text><rect class="ln" x="20" y="100" width="360" height="130" rx="12"/><rect class="ac" x="38" y="118" width="4" height="40" rx="2"/><path class="ln tx" d="M54 124h180M54 142h130M54 160h150M54 192h300M54 208h240"/></g></svg></div></div>
-              <div class="fg-props"><div class="pp on" data-k="1" role="tabpanel"><span class="pp-n">01 / 04</span><h3 data-i="v1T"></h3><p data-i="v1D"></p><ul class="tg"><li data-i="v1a"></li><li data-i="v1b"></li><li data-i="v1c"></li><li data-i="v1d"></li></ul></div><div class="pp" data-k="2" role="tabpanel"><span class="pp-n">02 / 04</span><h3 data-i="v2T"></h3><p data-i="v2D"></p><ul class="tg"><li data-i="v2a"></li><li data-i="v2b"></li><li data-i="v2c"></li><li data-i="v2d"></li></ul></div><div class="pp" data-k="3" role="tabpanel"><span class="pp-n">03 / 04</span><h3 data-i="v3T"></h3><p data-i="v3D"></p><ul class="tg"><li data-i="v3a"></li><li data-i="v3b"></li><li data-i="v3c"></li><li data-i="v3d"></li></ul></div><div class="pp" data-k="4" role="tabpanel"><span class="pp-n">04 / 04</span><h3 data-i="v4T"></h3><p data-i="v4D"></p><ul class="tg"><li data-i="vp1"></li><li data-i="vp2"></li><li data-i="vp3"></li><li data-i="vp4"></li><li data-i="vp5"></li><li data-i="vp6"></li></ul></div></div>
-            </div>
-            <div class="fg-cur" id="fgCur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z" fill="#c8ff3d" stroke="#140f1f" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Mohammed</span></div>
-          </div>
-          <div class="proc-w rv">
-            <h3 class="proc-t" data-i="prT"></h3>
-            <ol class="proc">
-              <li>
-                <b aria-hidden="true">01</b>
-                <h4 data-i="vp1"></h4>
-                <p data-i="vq1"></p>
-              </li>
-              <li>
-                <b aria-hidden="true">02</b>
-                <h4 data-i="vp2"></h4>
-                <p data-i="vq2"></p>
-              </li>
-              <li>
-                <b aria-hidden="true">03</b>
-                <h4 data-i="vp3"></h4>
-                <p data-i="vq3"></p>
-              </li>
-              <li>
-                <b aria-hidden="true">04</b>
-                <h4 data-i="vp4"></h4>
-                <p data-i="vq4"></p>
-              </li>
-              <li>
-                <b aria-hidden="true">05</b>
-                <h4 data-i="vp5"></h4>
-                <p data-i="vq5"></p>
-              </li>
-              <li>
-                <b aria-hidden="true">06</b>
-                <h4 data-i="vp6"></h4>
-                <p data-i="vq6"></p>
-              </li>
-            </ol>
-          </div>
-
-          <div class="svc rv">
-            <a class="btn pri" href="#contact"
-              ><span data-i="vC"></span
-              ><span class="ico" aria-hidden="true"
-                ><svg class="rtl-flip" viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow" /></svg></span
-            ></a>
-          </div>
-        </div>
-      </section>
-      <!-- ========== END: Services ========== -->
-
       <!-- ========== START: Projects (#projects) ========== -->
       <section id="projects">
         <div class="wrap">
           <div class="sh rv">
-            <p class="kick"><b>03</b><i></i><span>08</span></p>
+            <p class="kick"><b>01</b><i></i><span>08</span></p>
             <h2 data-i="pT"></h2>
             <p class="sub" data-i="pS"></p>
           </div>
 
           <div class="cases">
             <article class="case rv" style="--ar: 1920/1470">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 01</b><i></i><em>1920 × 1470</em></div>
               <a
                 class="media"
                 href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
@@ -586,6 +494,7 @@
             </article>
 
             <article class="case rv" style="--ar: 16/9">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 02</b><i></i><em>1920 × 1080</em></div>
               <a
                 class="media"
                 href="https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow"
@@ -637,6 +546,7 @@
             </article>
 
             <article class="case rv" style="--ar: 1100/731">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 03</b><i></i><em>1100 × 731</em></div>
               <a
                 class="media"
                 href="https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study"
@@ -696,6 +606,104 @@
       </section>
       <!-- ========== END: Projects ========== -->
 
+      <!-- ========== START: About (#about) ========== -->
+      <section id="about">
+        <div class="wrap">
+          <div class="sh rv">
+            <p class="kick"><b>02</b><i></i><span>08</span></p>
+            <h2 data-i="aT"></h2>
+          </div>
+          <div class="about">
+            <p class="about-p rv" data-i="aP"></p>
+            <dl class="facts rv">
+              <div>
+                <dt data-i="fL"></dt>
+                <dd data-i="fLv"></dd>
+              </div>
+              <div>
+                <dt data-i="fR"></dt>
+                <dd data-i="fRv"></dd>
+              </div>
+              <div>
+                <dt data-i="fT"></dt>
+                <dd data-i="fTv"></dd>
+              </div>
+              <div>
+                <dt data-i="fG"></dt>
+                <dd data-i="fGv"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <!-- ========== END: About ========== -->
+
+      <!-- ========== START: Services (#services) ========== -->
+      <section id="services" class="sec-alt">
+        <div class="wrap">
+          <div class="sh rv">
+            <p class="kick"><b>03</b><i></i><span>08</span></p>
+            <h2 data-i="vT"></h2>
+            <p class="sub" data-i="vS"></p>
+          </div>
+
+          <div class="fig" id="fig">
+            <div class="fg-bar"><i></i><i></i><i></i><span>Services.fig</span><em>100%</em></div>
+            <div class="fg-body">
+              <div class="fg-layers" role="tablist"><p>Layers</p><button class="ly on" type="button" role="tab" aria-selected="true" data-k="1"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v1T"></b><em>01</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="2"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v2T"></b><em>02</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="3"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v3T"></b><em>03</em></button><button class="ly" type="button" role="tab" aria-selected="false" data-k="4"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b data-i="v4T"></b><em>04</em></button></div>
+              <div class="fg-canvas"><div class="fg-lab" id="fgLab"></div><div class="fg-art"><i class="nh h1"></i><i class="nh h2"></i><i class="nh h3"></i><i class="nh h4"></i><svg viewBox="0 0 400 250" aria-hidden="true"><g class="fsc f1"><rect class="ln" x="150" y="12" width="100" height="226" rx="18"/><path class="ln" d="M185 24h30"/><rect class="bx" x="160" y="38" width="80" height="48" rx="8"/><path class="ln tx" d="M162 104h60M162 116h40M162 128h52"/><rect class="bx" x="160" y="142" width="38" height="38" rx="8"/><rect class="bx" x="202" y="142" width="38" height="38" rx="8"/><rect class="ac" x="162" y="196" width="76" height="24" rx="12"/></g><g class="fsc f2"><rect class="ln" x="40" y="14" width="320" height="222" rx="12"/><path class="ln" d="M40 44h320"/><circle class="ac" cx="56" cy="29" r="3.5"/><rect class="bx" x="56" y="58" width="170" height="74" rx="8"/><path class="ln tx" d="M244 72h96M244 86h70M244 100h84"/><rect class="ac" x="244" y="112" width="62" height="20" rx="10"/><rect class="bx" x="56" y="148" width="88" height="70" rx="8"/><rect class="bx" x="156" y="148" width="88" height="70" rx="8"/><rect class="bx" x="256" y="148" width="88" height="70" rx="8"/></g><g class="fsc f3"><rect class="ln" x="30" y="14" width="340" height="222" rx="12"/><path class="ln" d="M96 14v222"/><path class="ln tx" d="M46 38h34M46 56h26M46 74h30"/><rect class="bx" x="110" y="30" width="76" height="42" rx="8"/><rect class="bx" x="194" y="30" width="76" height="42" rx="8"/><rect class="bx" x="278" y="30" width="76" height="42" rx="8"/><rect class="ac bar" x="116" y="168" width="16" height="50" rx="3"/><rect class="ac bar" x="142" y="148" width="16" height="70" rx="3"/><rect class="ac bar" x="168" y="124" width="16" height="94" rx="3"/><rect class="ac bar" x="194" y="156" width="16" height="62" rx="3"/><rect class="ac bar" x="220" y="108" width="16" height="110" rx="3"/><path class="ln" d="M262 206l24-30 22 14 24-44 22 22"/></g><g class="fsc f4"><rect class="bx" x="20" y="30" width="78" height="44" rx="10"/><rect class="bx" x="112" y="30" width="78" height="44" rx="10"/><rect class="bx" x="204" y="30" width="78" height="44" rx="10"/><rect class="ac" x="296" y="30" width="84" height="44" rx="10"/><path class="ln" d="M98 52h14M190 52h14M282 52h14"/><text x="59" y="56" text-anchor="middle" class="tt">Research</text><text x="151" y="56" text-anchor="middle" class="tt">Define</text><text x="243" y="56" text-anchor="middle" class="tt">Design</text><text x="338" y="56" text-anchor="middle" class="tt d">Deliver</text><rect class="ln" x="20" y="100" width="360" height="130" rx="12"/><rect class="ac" x="38" y="118" width="4" height="40" rx="2"/><path class="ln tx" d="M54 124h180M54 142h130M54 160h150M54 192h300M54 208h240"/></g></svg></div></div>
+              <div class="fg-props"><div class="pp on" data-k="1" role="tabpanel"><span class="pp-n">01 / 04</span><h3 data-i="v1T"></h3><p data-i="v1D"></p><ul class="tg"><li data-i="v1a"></li><li data-i="v1b"></li><li data-i="v1c"></li><li data-i="v1d"></li></ul></div><div class="pp" data-k="2" role="tabpanel"><span class="pp-n">02 / 04</span><h3 data-i="v2T"></h3><p data-i="v2D"></p><ul class="tg"><li data-i="v2a"></li><li data-i="v2b"></li><li data-i="v2c"></li><li data-i="v2d"></li></ul></div><div class="pp" data-k="3" role="tabpanel"><span class="pp-n">03 / 04</span><h3 data-i="v3T"></h3><p data-i="v3D"></p><ul class="tg"><li data-i="v3a"></li><li data-i="v3b"></li><li data-i="v3c"></li><li data-i="v3d"></li></ul></div><div class="pp" data-k="4" role="tabpanel"><span class="pp-n">04 / 04</span><h3 data-i="v4T"></h3><p data-i="v4D"></p><ul class="tg"><li data-i="vp1"></li><li data-i="vp2"></li><li data-i="vp3"></li><li data-i="vp4"></li><li data-i="vp5"></li><li data-i="vp6"></li></ul></div></div>
+            </div>
+            <div class="fg-cur" id="fgCur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z" fill="#c8ff3d" stroke="#140f1f" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Mohammed</span></div>
+          </div>
+          <div class="proc-w rv">
+            <h3 class="proc-t" data-i="prT"></h3>
+            <ol class="proc">
+              <li>
+                <b aria-hidden="true">01</b>
+                <h4 data-i="vp1"></h4>
+                <p data-i="vq1"></p>
+              </li>
+              <li>
+                <b aria-hidden="true">02</b>
+                <h4 data-i="vp2"></h4>
+                <p data-i="vq2"></p>
+              </li>
+              <li>
+                <b aria-hidden="true">03</b>
+                <h4 data-i="vp3"></h4>
+                <p data-i="vq3"></p>
+              </li>
+              <li>
+                <b aria-hidden="true">04</b>
+                <h4 data-i="vp4"></h4>
+                <p data-i="vq4"></p>
+              </li>
+              <li>
+                <b aria-hidden="true">05</b>
+                <h4 data-i="vp5"></h4>
+                <p data-i="vq5"></p>
+              </li>
+              <li>
+                <b aria-hidden="true">06</b>
+                <h4 data-i="vp6"></h4>
+                <p data-i="vq6"></p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="svc rv">
+            <a class="btn pri" href="#contact"
+              ><span data-i="vC"></span
+              ><span class="ico" aria-hidden="true"
+                ><svg class="rtl-flip" viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow" /></svg></span
+            ></a>
+          </div>
+        </div>
+      </section>
+      <!-- ========== END: Services ========== -->
+
+
       <!-- ========== START: Experience (#experience) ========== -->
       <section id="experience" class="sec-alt">
         <div class="wrap">
@@ -704,6 +712,7 @@
             <h2 data-i="eT"></h2>
             <p class="sub" data-i="eS"></p>
           </div>
+          <div class="xp-stats rv" id="xpStats"></div>
           <div class="tl" id="tl"></div>
         </div>
       </section>
@@ -830,13 +839,6 @@
                     ><span>Behance</span></a
                   >
                 </li>
-                <li>
-                  <a href="https://maps.app.goo.gl/3ocJD6Zgsym83tqk7" target="_blank" rel="noopener"
-                    ><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                      <use href="#i-pin" /></svg
-                    ><span data-i="kL"></span
-                  ></a>
-                </li>
               </ul>
 
               <a
@@ -892,7 +894,7 @@
     <footer>
       <div class="wrap foot-in">
         <a href="#home" class="brand"
-          ><img class="blogo" src="{{BASE}}assets/logo.svg" alt="" width="44" height="44" decoding="async" /></a>
+          ><span class="blogo" aria-hidden="true"></span></a>
         <p class="ft-c" data-i="foot"></p>
         <p class="ft-t" data-i="fTag"></p>
         <a class="totop" href="#home"

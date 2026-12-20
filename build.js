@@ -48,13 +48,28 @@ const esc = (t) =>
 const url = { en: site + "/", ar: site + "/ar/" };
 
 /* ----- same markup as main.js (item / marquee / skills / tags) ----- */
-function item(x, L, base) {
+function item(x, L, base, d, i) {
   const hoursLabel = L === "ar" ? " ساعة" : " hours";
-  const tag = x.hours ? `<span class="tag">${x.hours}${hoursLabel}</span>` : "";
-  const lg = x.logo
-    ? `<img class="lg" src="${base}assets/logos/${x.logo}.png" alt="" width="56" height="56" loading="lazy">`
+  const n = String(i + 1).padStart(2, "0");
+  const logo = x.logo
+    ? `<span class="xp-logo"><img src="${base}assets/logos/${x.logo}.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span>`
     : "";
-  return `<article class="tl-i rv${x.current ? " now" : ""}"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch">${lg}<div class="tt"><h3>${esc(x.title)}</h3><div class="meta"><span class="org">${esc(x.org)}</span><span class="date">${esc(x.date)}</span>${tag}</div></div></div><p>${esc(x.body)}</p></div></article>`;
+  const status = x.current ? `<span class="xp-st on"><i aria-hidden="true"></i>${esc(d.eNow)}</span>` : "";
+  const row = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
+  const props =
+    row(d.eT2, esc(x.kind || "")) +
+    row(d.eP, esc(x.date)) +
+    (x.hours ? row(d.eH, `<span class="tag xp-hrs">${x.hours}${hoursLabel}</span>`) : "");
+  const tags = (x.tags || []).map((t) => `<li>${esc(t)}</li>`).join("");
+  return `<article class="tl-i rv${x.current ? " now" : ""}"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame ${n}</b><i></i>${status}</div><div class="xp-top">${logo}<div class="tt"><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p></div></div><dl class="xp-props">${props}</dl><p class="xp-body">${esc(x.body)}</p>${tags ? `<ul class="xp-tags" aria-label="${esc(d.eTg)}">${tags}</ul>` : ""}</div></article>`;
+}
+function xpStats(D) {
+  const ex = D.experience,
+    d = D.ui,
+    hours = ex.reduce((n, x) => n + (parseInt(x.hours, 10) || 0), 0),
+    cur = ex.filter((x) => x.current).length;
+  const c = (n, l) => `<div class="xs"><b>${n}</b><span>${esc(l)}</span></div>`;
+  return c(ex.length, d.eK1) + c(hours, d.eK2) + c(cur, d.eK3);
 }
 function seoHead(L) {
   const D = LANG[L],
@@ -189,7 +204,8 @@ function page(L) {
     if (!h.includes(needle)) throw new Error("Missing container #" + id);
     h = h.replace(needle, `id="${id}">${html}</div>`);
   };
-  fill("tl", D.experience.map((x) => item(x, L, base)).join(""));
+  fill("xpStats", xpStats(D));
+  fill("tl", D.experience.map((x, i) => item(x, L, base, D.ui, i)).join(""));
   fill(
     "sk",
     D.skills

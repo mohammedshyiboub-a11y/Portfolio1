@@ -35,7 +35,7 @@
             d.classList.remove("intro-on");
             d.classList.add("go");
           },
-          play ? 9000 : 1800,
+          play ? 10800 : 1800,
         );
       })();
     </script>
@@ -79,6 +79,7 @@
 
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/v13.css" />
 
     <noscript
       ><style>
@@ -235,7 +236,7 @@
     <div class="intro" id="intro" aria-hidden="true" data-s="0">
       <div class="in-lime"></div>
       <div class="nb">
-        <div class="nb-top"><img src="assets/logo.svg" alt="" width="40" height="40" /><span data-i="iT">Portfolio 2026</span></div>
+        <div class="nb-top"><img src="assets/logo.svg" alt="" width="40" height="40" /><span data-i="iT">Portfolio 2026</span><span class="in-tc" id="inTc">00:00 / 00:08</span></div>
         <button class="in-skip" id="inSkip" type="button" data-i="iSkip">Skip intro</button>
         <div class="nb-mid">
           <div class="nb-lab"><span>Frame / Services</span><em>400 × 250</em></div>
@@ -250,7 +251,12 @@
             <div class="nn"><span class="nn-r" data-i="role">UI/UX Designer</span><b><span>Mohammed</span> <span>Shyiboub</span> <span>Hedhed</span></b></div>
             <div class="ncur"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z" fill="#c8ff3d" stroke="#140f1f" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Mohammed</span></div>
           </div>
-          <div class="ntt"><span data-i="v1T">Mobile app design</span><span data-i="v2T">Website design</span><span data-i="v3T">Dashboard design</span><span data-i="v4T">UX case study</span></div>
+          <div class="ncap" aria-hidden="true">
+            <div class="cp"><b>01</b><h4 data-i="v1T">Mobile app design</h4><p data-i="v1D">Intuitive iOS and Android interfaces, from the first wireframes to polished, interactive Figma prototypes.</p></div>
+            <div class="cp"><b>02</b><h4 data-i="v2T">Website design</h4><p data-i="v2D">Responsive websites and landing pages with clear structure, strong visual hierarchy and a smooth experience on every screen.</p></div>
+            <div class="cp"><b>03</b><h4 data-i="v3T">Dashboard design</h4><p data-i="v3D">Clear, data-rich dashboards and admin panels that make complex information easy to scan, compare and act on.</p></div>
+            <div class="cp"><b>04</b><h4 data-i="v4T">UX case study</h4><p data-i="v4D">A professionally documented case study that tells the full story behind a design: the problem, the research, the decisions and the result.</p></div>
+          </div>
         </div>
         <div class="nb-bot"><b id="inCount">01 / 04</b><div class="in-line"><i id="inLine"></i></div></div>
       </div>
@@ -265,11 +271,11 @@
     <!-- ========== START: Header (floating pill) ========== -->
     <header class="nav" id="nav">
       <a href="#home" class="brand"
-        ><img class="blogo" src="assets/logo.svg" alt="" width="44" height="44" decoding="async" /><span class="brand-t" data-i="brand">Mohammed Shyiboub</span></a>
+        ><span class="blogo" aria-hidden="true"></span><span class="brand-t" data-i="brand">Mohammed Shyiboub</span></a>
       <nav class="links" aria-label="Primary">
+        <a href="#projects" data-i="n4">Projects</a>
         <a href="#about" data-i="n2">About</a>
         <a href="#services" data-i="n8">Services</a>
-        <a href="#projects" data-i="n4">Projects</a>
         <a href="#experience" data-i="n3">Experience</a>
         <a href="#skills" data-i="n5">Skills</a>
         <a href="#contact" data-i="n7">Contact</a>
@@ -312,9 +318,9 @@
     <nav class="menu" id="menu" aria-label="Menu">
       <ol>
         <li><a href="#home"><b>01</b><span data-i="n1">Home</span></a></li>
-        <li><a href="#about"><b>02</b><span data-i="n2">About</span></a></li>
-        <li><a href="#services"><b>03</b><span data-i="n8">Services</span></a></li>
-        <li><a href="#projects"><b>04</b><span data-i="n4">Projects</span></a></li>
+        <li><a href="#projects"><b>02</b><span data-i="n4">Projects</span></a></li>
+        <li><a href="#about"><b>03</b><span data-i="n2">About</span></a></li>
+        <li><a href="#services"><b>04</b><span data-i="n8">Services</span></a></li>
         <li><a href="#experience"><b>05</b><span data-i="n3">Experience</span></a></li>
         <li><a href="#skills"><b>06</b><span data-i="n5">Skills</span></a></li>
         <li><a href="#education"><b>07</b><span data-i="n6">Education</span></a></li>
@@ -335,15 +341,52 @@
         <div class="hero-bg" aria-hidden="true">
           <i class="glow g1"></i><i class="glow g2"></i>
           <div class="gl"></div>
-          <i class="shp s-ring"></i><i class="shp s-plus"></i><i class="shp s-sq"></i><i class="shp s-dot"></i><i class="shp s-ring2"></i><i class="shp s-tri"></i>
           <div class="spot"></div>
+          <!-- animated Figma drawings -->
+          <div class="fgbg">
+            <svg class="fd fd-a" viewBox="0 0 240 172"><text x="2" y="11" class="fd-t">Login / 390×844</text><rect class="dr" pathLength="1" x="2" y="20" width="236" height="148" rx="12"/><circle class="dr" pathLength="1" cx="28" cy="48" r="9"/><path class="dr" pathLength="1" d="M48 43h96M48 54h62"/><rect class="dr" pathLength="1" x="18" y="72" width="204" height="24" rx="8"/><rect class="dr" pathLength="1" x="18" y="104" width="204" height="24" rx="8"/><rect class="fl" x="18" y="136" width="204" height="24" rx="12"/><g class="hd"><rect x="-1" y="17" width="6" height="6"/><rect x="235" y="17" width="6" height="6"/><rect x="-1" y="165" width="6" height="6"/><rect x="235" y="165" width="6" height="6"/></g></svg>
+            <svg class="fd fd-b" viewBox="0 0 260 170"><text x="2" y="11" class="fd-t">Dashboard / 1440</text><rect class="dr" pathLength="1" x="2" y="20" width="256" height="148" rx="12"/><path class="dr" pathLength="1" d="M2 46h256M62 46v122"/><path class="dr" pathLength="1" d="M14 64h34M14 78h26M14 92h30"/><rect class="fl2" x="76" y="58" width="52" height="30" rx="7"/><rect class="fl2" x="136" y="58" width="52" height="30" rx="7"/><rect class="fl2" x="196" y="58" width="52" height="30" rx="7"/><rect class="bar" x="80" y="138" width="14" height="22" rx="3"/><rect class="bar b2" x="102" y="126" width="14" height="34" rx="3"/><rect class="bar b3" x="124" y="112" width="14" height="48" rx="3"/><rect class="bar b4" x="146" y="130" width="14" height="30" rx="3"/><path class="dr" pathLength="1" d="M178 148l20-24 18 12 24-34"/><g class="hd"><rect x="-1" y="17" width="6" height="6"/><rect x="255" y="17" width="6" height="6"/><rect x="-1" y="165" width="6" height="6"/><rect x="255" y="165" width="6" height="6"/></g></svg>
+            <svg class="fd fd-c" viewBox="0 0 280 150"><path class="hl dr" pathLength="1" d="M20 112C48 8 120 8 148 70S236 128 262 36"/><path class="hl2" d="M20 112L48 62M148 70l-24 30M148 70l24-30M262 36l-20 20"/><g class="an"><rect x="14" y="106" width="12" height="12"/><rect x="256" y="30" width="12" height="12"/><circle cx="148" cy="70" r="6"/></g><g class="cp"><circle cx="48" cy="62" r="3.5"/><circle cx="124" cy="100" r="3.5"/><circle cx="172" cy="40" r="3.5"/><circle cx="242" cy="56" r="3.5"/></g></svg>
+            <svg class="fd fd-d" viewBox="0 0 200 120"><g class="cmp"><path d="M14 10l9 9-9 9-9-9z"/></g><text x="34" y="24" class="fd-t">Button / Primary</text><rect class="dr" pathLength="1" x="2" y="42" width="110" height="38" rx="19"/><rect class="fl" x="2" y="42" width="110" height="38" rx="19"/><path class="dr tx" pathLength="1" d="M30 61h54"/><rect class="dr" pathLength="1" x="128" y="48" width="58" height="26" rx="13"/><circle class="knob" cx="141" cy="61" r="9"/><rect class="dr" pathLength="1" x="2" y="94" width="20" height="20" rx="6"/><path class="dr tx" pathLength="1" d="M7 104l4 4 7-8"/><path class="dr tx" pathLength="1" d="M34 104h70"/></svg>
+            <svg class="fd fd-e" viewBox="0 0 170 70"><circle class="sw s1" cx="18" cy="22" r="14"/><circle class="sw s2" cx="52" cy="22" r="14"/><circle class="sw s3" cx="86" cy="22" r="14"/><circle class="sw s4" cx="120" cy="22" r="14"/><text x="2" y="62" class="fd-t">#C8FF3D · #7C5CFF · #140F1F</text></svg>
+            <svg class="fd fd-f" viewBox="0 0 150 110"><text x="4" y="76" class="aa">Aa</text><path class="dr" pathLength="1" d="M0 30h150M0 80h150M0 96h150"/><text x="4" y="106" class="fd-t">Inter · 700 / 64</text></svg>
+            <svg class="fd fd-g" viewBox="0 0 160 40"><path class="dr" pathLength="1" d="M4 20h152M4 12v16M156 12v16"/><rect x="62" y="9" width="36" height="22" rx="11" class="pill"/><text x="80" y="24" text-anchor="middle" class="fd-t m">24</text></svg>
+            <i class="sel"></i>
+            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Mohammed</em></span>
+            <span class="cur c2"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Developer</em></span>
+          </div>
         </div>
 
         <div class="wrap hero-in">
-          <div class="hero-copy">
-            <div class="avail hin" style="--d: 0" role="status">
-              <i aria-hidden="true"></i><span data-i="av">Available for UI/UX opportunities</span>
+          <div class="avail hin" style="--d: 0" role="status">
+            <i aria-hidden="true"></i><span data-i="av">Available for UI/UX opportunities</span>
+          </div>
+
+          <div class="hero-art hin" style="--d: 2">
+            <div class="portrait hx" id="portrait">
+              <div class="hx-label" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <b>Mohammed</b><em data-i="role">UI/UX Designer</em>
+              </div>
+              <div class="hx-box">
+                <i class="hx-ol" aria-hidden="true"></i>
+                <i class="hx-h h1"></i><i class="hx-h h2"></i><i class="hx-h h3"></i><i class="hx-h h4"></i>
+                <div class="hx-photo">
+                  <img class="base" src="assets/images/profile.jpg" alt="" width="800" height="800" decoding="async" aria-hidden="true" />
+                  <img class="col" src="assets/images/profile.jpg" alt="Mohammed Shyiboub Hedhed, UI/UX designer" width="800" height="800" fetchpriority="high" decoding="async" />
+                  <i class="hx-grid" aria-hidden="true"></i>
+                  <i class="hx-scan" aria-hidden="true"></i>
+                </div>
+                <span class="hx-dim" aria-hidden="true">320 × 400</span>
+              </div>
+              <div class="hx-chip c1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-i="hxA">Auto layout</span></div>
+              <div class="hx-chip c2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span data-i="hxP">Palette</span></div>
+              <div class="hx-chip c3" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg><span data-i="hxC">Component</span></div>
+              <span class="hx-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 3l16 8-7 2-2 7z"/></svg><em data-i="curTag">Mohammed</em></span>
             </div>
+          </div>
+
+          <div class="hero-copy">
             <h1 class="name" aria-label="Mohammed Shyiboub Hedhed"><span class="w"><i style="--d:1">Mohammed</i></span> <span class="w"><i style="--d:2">Shyiboub</i></span> <span class="w last"><i style="--d:3">Hedhed</i></span></h1>
             <div class="role-row hin" style="--d: 4">
               <span class="role" data-i="role">UI/UX Designer</span>
@@ -364,45 +407,6 @@
                 ><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                   <use href="#i-dl" /></svg
                 ><span class="t-l" data-i="dCV">Download CV</span><span class="t-s" data-i="dCVs">CV</span></a>
-            </div>
-          </div>
-
-          <div class="hero-art hin" style="--d: 3">
-            <div class="portrait" id="portrait">
-              <i class="pa-ring" aria-hidden="true"></i>
-              <div class="arch">
-                <img
-                  src="assets/images/profile.jpg"
-                  alt="Mohammed Shyiboub Hedhed, UI/UX designer"
-                  width="800"
-                  height="800"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <span class="stk s1">Figma</span>
-              <span class="stk s2" data-i="fl4">User Flows</span>
-              <span class="stk s3" data-i="fl3">Prototyping</span>
-              <div class="ftag" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-cursor" /></svg>
-                <span data-i="curTag">Mohammed</span>
-              </div>
-              <div class="pcard" aria-hidden="true"><span class="pc-i"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-trophy"/></svg></span><span class="pc-t"><b data-i="gK">Winner</b><em data-i="gT">1st place, GDG On-Campus Zagazig 2026</em></span></div>
-              <a class="badge" href="#projects" aria-label="View my case studies">
-                <svg class="badge-t" viewBox="0 0 120 120" aria-hidden="true">
-                  <defs>
-                    <path id="bc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
-                  </defs>
-                  <text>
-                    <textPath href="#bc" startOffset="0">
-                      UI/UX • FIGMA • RESEARCH • PROTOTYPE •
-                    </textPath>
-                  </text>
-                </svg>
-                <span class="badge-i"
-                  ><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-ne" /></svg
-                ></span>
-              </a>
             </div>
           </div>
         </div>
@@ -441,11 +445,188 @@
       </div>
       <!-- ========== END: Skills marquee ========== -->
 
+      <!-- ========== START: Projects (#projects) ========== -->
+      <section id="projects">
+        <div class="wrap">
+          <div class="sh rv">
+            <p class="kick"><b>01</b><i></i><span>08</span></p>
+            <h2 data-i="pT">Projects</h2>
+            <p class="sub" data-i="pS">UI/UX case studies across mobile and web. See the full work on Behance.</p>
+          </div>
+
+          <div class="cases">
+            <article class="case rv" style="--ar: 1920/1470">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 01</b><i></i><em>1920 × 1470</em></div>
+              <a
+                class="media"
+                href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
+                target="_blank"
+                rel="noopener"
+                aria-label="Uns – Your Companion on the Quran Journey"
+              >
+                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
+                <img
+                  src="assets/images/project-uns.jpg"
+                  alt="Uns Quran learning app UI/UX screens"
+                  width="1920"
+                  height="1470"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="view"
+                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
+                ></span>
+              </a>
+              <div class="body">
+                <div class="top">
+                  <span class="idx">01</span>
+                  <span class="feat" data-i="pFt">Featured case study</span>
+                  <span class="dt" data-i="p3Dt">November 2026</span>
+                </div>
+                <div class="pt" data-t="2"><span>Mobile app</span><span>Case study</span><span>UI/UX</span><span>90+ screens</span></div>
+                <h3 data-i="p3T">Uns – Your Companion on the Quran Journey</h3>
+                <p class="d" data-i="p3D">A complete platform for learning the Holy Quran that brings students and their sheikh into one journey, with three distinct experiences (Guest, Student and Sheikh) across 90+ screens.</p>
+                <dl class="pdr">
+                  <div>
+                    <dt data-i="lP">Problem:</dt>
+                    <dd data-i="p3P">Two in-depth interviews, with a Quran student and a sheikh, surfaced real challenges in three areas: memorization and review, recitation, and how sheikhs manage their students.</dd>
+                  </div>
+                  <div>
+                    <dt data-i="lD">Decision:</dt>
+                    <dd data-i="p3Dc">We turned them into 21 design decisions. The key ones: guest access with sign-up deferred until needed, so people see the value before committing; review ahead of new memorization, so nothing already learned is lost; and complete student profiles with session reports, so a sheikh can follow each student's progress in one place.</dd>
+                  </div>
+                  <div>
+                    <dt data-i="lR">Result:</dt>
+                    <dd data-i="p3R">A more organized, consistent journey from first launch to daily review, with an offline Mushaf and adhkar.</dd>
+                  </div>
+                </dl>
+                <div class="foot">
+                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
+                  <a
+                    class="btn pri"
+                    href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="case rv" style="--ar: 16/9">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 02</b><i></i><em>1920 × 1080</em></div>
+              <a
+                class="media"
+                href="https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow"
+                target="_blank"
+                rel="noopener"
+                aria-label="LearnVerse – A Smarter Way to Learn and Grow"
+              >
+                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
+                <img
+                  src="assets/images/project-learnverse.jpg"
+                  alt="LearnVerse e-learning website and student dashboard UI/UX"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="view"
+                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
+                ></span>
+              </a>
+              <div class="body">
+                <div class="top">
+                  <span class="idx">02</span>
+                  <span class="dt" data-i="p2Dt">November 2026</span>
+                </div>
+                <div class="pt" data-t="1"><span>Website</span><span>Dashboard</span><span>Case study</span><span>42 pages</span></div>
+                <h3 data-i="p2T">LearnVerse – A Smarter Way to Learn and Grow</h3>
+                <p class="d" data-i="p2D">An e-learning website and student dashboard: 42 web pages covering course discovery, instructor profiles and session booking, an AI learning assistant, a personalized roadmap and portfolio review. Seven key design decisions turn learner needs into a structured, supportive experience.</p>
+                <dl class="pdr">
+                  <div>
+                    <dt data-i="pKl">Key decisions:</dt>
+                    <dd data-i="p2K">Integrated portfolio evaluation · Instructor profiles &amp; session booking · AI learning assistant · Centralized student profile · Personalized roadmap · Smart course discovery · Daily learning tasks</dd>
+                  </div>
+                </dl>
+                <div class="foot">
+                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
+                  <a
+                    class="btn pri"
+                    href="https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="case rv" style="--ar: 1100/731">
+              <div class="fr-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 03</b><i></i><em>1100 × 731</em></div>
+              <a
+                class="media"
+                href="https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study"
+                target="_blank"
+                rel="noopener"
+                aria-label="Mazaq – Food delivery app"
+              >
+                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
+                <img
+                  src="assets/images/project-mazaq.jpg"
+                  alt="Mazaq food delivery app UI/UX screens"
+                  width="1100"
+                  height="731"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="view"
+                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
+                ></span>
+              </a>
+              <div class="body">
+                <div class="top">
+                  <span class="idx">03</span>
+                </div>
+                <div class="pt" data-t="0"><span>Mobile app</span><span>Case study</span><span>UI/UX</span><span>Food delivery</span></div>
+                <h3 data-i="p1T">Mazaq – Food delivery app</h3>
+                <p class="d" data-i="p1D">A food delivery mobile experience with clear navigation and a smooth ordering journey. User-centered screens and interaction flows make browsing restaurants and placing orders easier.</p>
+                <div class="foot">
+                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
+                  <a
+                    class="btn pri"
+                    href="https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="allw rv">
+            <a
+              class="lnk"
+              href="https://www.behance.net/mohammeshyibou"
+              target="_blank"
+              rel="noopener"
+              ><span data-i="pAll">View all work on Behance</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <use href="#i-ne" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <!-- ========== END: Projects ========== -->
+
       <!-- ========== START: About (#about) ========== -->
       <section id="about">
         <div class="wrap">
           <div class="sh rv">
-            <p class="kick"><b>01</b><i></i><span>08</span></p>
+            <p class="kick"><b>02</b><i></i><span>08</span></p>
             <h2 data-i="aT">About me</h2>
           </div>
           <div class="about">
@@ -477,7 +658,7 @@
       <section id="services" class="sec-alt">
         <div class="wrap">
           <div class="sh rv">
-            <p class="kick"><b>02</b><i></i><span>08</span></p>
+            <p class="kick"><b>03</b><i></i><span>08</span></p>
             <h2 data-i="vT">Services</h2>
             <p class="sub" data-i="vS">Design that starts with real users and ends with something developers can build.</p>
           </div>
@@ -537,179 +718,6 @@
       </section>
       <!-- ========== END: Services ========== -->
 
-      <!-- ========== START: Projects (#projects) ========== -->
-      <section id="projects">
-        <div class="wrap">
-          <div class="sh rv">
-            <p class="kick"><b>03</b><i></i><span>08</span></p>
-            <h2 data-i="pT">Projects</h2>
-            <p class="sub" data-i="pS">UI/UX case studies across mobile and web. See the full work on Behance.</p>
-          </div>
-
-          <div class="cases">
-            <article class="case rv" style="--ar: 1920/1470">
-              <a
-                class="media"
-                href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
-                target="_blank"
-                rel="noopener"
-                aria-label="Uns – Your Companion on the Quran Journey"
-              >
-                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
-                <img
-                  src="assets/images/project-uns.jpg"
-                  alt="Uns Quran learning app UI/UX screens"
-                  width="1920"
-                  height="1470"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="view"
-                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
-                ></span>
-              </a>
-              <div class="body">
-                <div class="top">
-                  <span class="idx">01</span>
-                  <span class="feat" data-i="pFt">Featured case study</span>
-                  <span class="dt" data-i="p3Dt">November 2026</span>
-                </div>
-                <div class="pt" data-t="2"><span>Mobile app</span><span>Case study</span><span>UI/UX</span><span>90+ screens</span></div>
-                <h3 data-i="p3T">Uns – Your Companion on the Quran Journey</h3>
-                <p class="d" data-i="p3D">A complete platform for learning the Holy Quran that brings students and their sheikh into one journey, with three distinct experiences (Guest, Student and Sheikh) across 90+ screens.</p>
-                <dl class="pdr">
-                  <div>
-                    <dt data-i="lP">Problem:</dt>
-                    <dd data-i="p3P">Two in-depth interviews, with a Quran student and a sheikh, surfaced real challenges in three areas: memorization and review, recitation, and how sheikhs manage their students.</dd>
-                  </div>
-                  <div>
-                    <dt data-i="lD">Decision:</dt>
-                    <dd data-i="p3Dc">We turned them into 21 design decisions. The key ones: guest access with sign-up deferred until needed, so people see the value before committing; review ahead of new memorization, so nothing already learned is lost; and complete student profiles with session reports, so a sheikh can follow each student's progress in one place.</dd>
-                  </div>
-                  <div>
-                    <dt data-i="lR">Result:</dt>
-                    <dd data-i="p3R">A more organized, consistent journey from first launch to daily review, with an offline Mushaf and adhkar.</dd>
-                  </div>
-                </dl>
-                <div class="foot">
-                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
-                  <a
-                    class="btn pri"
-                    href="https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience"
-                    target="_blank"
-                    rel="noopener"
-                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
-                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
-                  ></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="case rv" style="--ar: 16/9">
-              <a
-                class="media"
-                href="https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow"
-                target="_blank"
-                rel="noopener"
-                aria-label="LearnVerse – A Smarter Way to Learn and Grow"
-              >
-                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
-                <img
-                  src="assets/images/project-learnverse.jpg"
-                  alt="LearnVerse e-learning website and student dashboard UI/UX"
-                  width="1920"
-                  height="1080"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="view"
-                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
-                ></span>
-              </a>
-              <div class="body">
-                <div class="top">
-                  <span class="idx">02</span>
-                  <span class="dt" data-i="p2Dt">November 2026</span>
-                </div>
-                <div class="pt" data-t="1"><span>Website</span><span>Dashboard</span><span>Case study</span><span>42 pages</span></div>
-                <h3 data-i="p2T">LearnVerse – A Smarter Way to Learn and Grow</h3>
-                <p class="d" data-i="p2D">An e-learning website and student dashboard: 42 web pages covering course discovery, instructor profiles and session booking, an AI learning assistant, a personalized roadmap and portfolio review. Seven key design decisions turn learner needs into a structured, supportive experience.</p>
-                <dl class="pdr">
-                  <div>
-                    <dt data-i="pKl">Key decisions:</dt>
-                    <dd data-i="p2K">Integrated portfolio evaluation · Instructor profiles &amp; session booking · AI learning assistant · Centralized student profile · Personalized roadmap · Smart course discovery · Daily learning tasks</dd>
-                  </div>
-                </dl>
-                <div class="foot">
-                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
-                  <a
-                    class="btn pri"
-                    href="https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow"
-                    target="_blank"
-                    rel="noopener"
-                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
-                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
-                  ></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="case rv" style="--ar: 1100/731">
-              <a
-                class="media"
-                href="https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study"
-                target="_blank"
-                rel="noopener"
-                aria-label="Mazaq – Food delivery app"
-              >
-                <span class="wbar" aria-hidden="true"><i></i><i></i><i></i><em>behance.net</em></span>
-                <img
-                  src="assets/images/project-mazaq.jpg"
-                  alt="Mazaq food delivery app UI/UX screens"
-                  width="1100"
-                  height="731"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="view"
-                  ><span data-i="pV">View case study</span><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg
-                ></span>
-              </a>
-              <div class="body">
-                <div class="top">
-                  <span class="idx">03</span>
-                </div>
-                <div class="pt" data-t="0"><span>Mobile app</span><span>Case study</span><span>UI/UX</span><span>Food delivery</span></div>
-                <h3 data-i="p1T">Mazaq – Food delivery app</h3>
-                <p class="d" data-i="p1D">A food delivery mobile experience with clear navigation and a smooth ordering journey. User-centered screens and interaction flows make browsing restaurants and placing orders easier.</p>
-                <div class="foot">
-                  <p class="prole"><span data-i="pRl">My role</span><b data-i="pRv">End-to-End</b></p>
-                  <a
-                    class="btn pri"
-                    href="https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study"
-                    target="_blank"
-                    rel="noopener"
-                    ><span data-i="pB">View on Behance</span><span class="ico" aria-hidden="true"
-                      ><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span
-                  ></a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="allw rv">
-            <a
-              class="lnk"
-              href="https://www.behance.net/mohammeshyibou"
-              target="_blank"
-              rel="noopener"
-              ><span data-i="pAll">View all work on Behance</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <use href="#i-ne" /></svg
-            ></a>
-          </div>
-        </div>
-      </section>
-      <!-- ========== END: Projects ========== -->
 
       <!-- ========== START: Experience (#experience) ========== -->
       <section id="experience" class="sec-alt">
@@ -719,7 +727,8 @@
             <h2 data-i="eT">Experience &amp; training</h2>
             <p class="sub" data-i="eS">UI/UX practice and training, backed by front-end and mobile development.</p>
           </div>
-          <div class="tl" id="tl"><article class="tl-i rv now"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch"><img class="lg" src="assets/logos/creativa.png" alt="" width="56" height="56" loading="lazy"><div class="tt"><h3>UI/UX Design Trainee</h3><div class="meta"><span class="org">Creativa Innovation Hubs, Mansoura</span><span class="date">Oct 2026 – Present</span></div></div></div><p>Practice user-centered design through research, user interviews, and competitor analysis. Translate findings into user flows, wireframes, and Figma interface concepts.</p></div></article><article class="tl-i rv now"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch"><img class="lg" src="assets/logos/creativa.png" alt="" width="56" height="56" loading="lazy"><div class="tt"><h3>Front-End Development Diploma</h3><div class="meta"><span class="org">Creativa Innovation Hubs, Zagazig</span><span class="date">Sep 2026 – Present</span></div></div></div><p>Building front-end foundations with HTML, CSS, and JavaScript, focused on responsive layouts and collaboration on modern web interfaces.</p></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch"><img class="lg" src="assets/logos/humavolve.png" alt="" width="56" height="56" loading="lazy"><div class="tt"><h3>UI/UX Design Bootcamp Trainee</h3><div class="meta"><span class="org">Huma Volve</span><span class="date">Sep 2026</span></div></div></div><p>Focused bootcamp to strengthen practical design knowledge, applying user-centered thinking to interface and experience design tasks.</p></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch"><img class="lg" src="assets/logos/nti.png" alt="" width="56" height="56" loading="lazy"><div class="tt"><h3>Flutter Mobile Development Trainee</h3><div class="meta"><span class="org">NTI, Zagazig</span><span class="date">Apr 2026 – May 2026</span><span class="tag">120 hours</span></div></div></div><p>Covered Dart, OOP, Flutter UI, state management, and MVVM. Worked with REST APIs, JSON, authentication, Git, and GitHub while building mobile app projects.</p></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch"><img class="lg" src="assets/logos/creativa.png" alt="" width="56" height="56" loading="lazy"><div class="tt"><h3>UI/UX Design Diploma</h3><div class="meta"><span class="org">Creativa Innovation Hubs</span><span class="date">Nov 2025 – Feb 2026</span><span class="tag">63 hours</span></div></div></div><p>Covered user research, interviews, competitor analysis, personas, user stories, and information architecture. Practiced user flows, card sorting, wireframing, and Figma components.</p></div></article></div>
+          <div class="xp-stats rv" id="xpStats"><div class="xs"><b>5</b><span>Programs</span></div><div class="xs"><b>183</b><span>Logged training hours</span></div><div class="xs"><b>2</b><span>In progress now</span></div></div>
+          <div class="tl" id="tl"><article class="tl-i rv now"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 01</b><i></i><span class="xp-st on"><i aria-hidden="true"></i>In progress</span></div><div class="xp-top"><span class="xp-logo"><img src="assets/logos/creativa.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span><div class="tt"><h3>UI/UX Design Trainee</h3><p class="org">Creativa Innovation Hubs, Mansoura</p></div></div><dl class="xp-props"><div><dt>Type</dt><dd>Traineeship</dd></div><div><dt>Period</dt><dd>Oct 2026 – Present</dd></div></dl><p class="xp-body">Practice user-centered design through research, user interviews, and competitor analysis. Translate findings into user flows, wireframes, and Figma interface concepts.</p><ul class="xp-tags" aria-label="What I covered"><li>User research</li><li>User interviews</li><li>Competitor analysis</li><li>User flows</li><li>Wireframes</li><li>Figma</li></ul></div></article><article class="tl-i rv now"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 02</b><i></i><span class="xp-st on"><i aria-hidden="true"></i>In progress</span></div><div class="xp-top"><span class="xp-logo"><img src="assets/logos/creativa.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span><div class="tt"><h3>Front-End Development Diploma</h3><p class="org">Creativa Innovation Hubs, Zagazig</p></div></div><dl class="xp-props"><div><dt>Type</dt><dd>Diploma</dd></div><div><dt>Period</dt><dd>Sep 2026 – Dec 2026</dd></div></dl><p class="xp-body">Building front-end foundations with HTML, CSS, and JavaScript, focused on responsive layouts and collaboration on modern web interfaces.</p><ul class="xp-tags" aria-label="What I covered"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive layouts</li></ul></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 03</b><i></i></div><div class="xp-top"><span class="xp-logo"><img src="assets/logos/humavolve.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span><div class="tt"><h3>UI/UX Design Bootcamp Trainee</h3><p class="org">Huma Volve</p></div></div><dl class="xp-props"><div><dt>Type</dt><dd>Bootcamp</dd></div><div><dt>Period</dt><dd>Sep 2026</dd></div></dl><p class="xp-body">Focused bootcamp to strengthen practical design knowledge, applying user-centered thinking to interface and experience design tasks.</p><ul class="xp-tags" aria-label="What I covered"><li>User-centered design</li><li>Interface design</li><li>Experience design</li></ul></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 04</b><i></i></div><div class="xp-top"><span class="xp-logo"><img src="assets/logos/nti.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span><div class="tt"><h3>Flutter Mobile Development Trainee</h3><p class="org">NTI, Zagazig</p></div></div><dl class="xp-props"><div><dt>Type</dt><dd>Training program</dd></div><div><dt>Period</dt><dd>Apr 2026 – May 2026</dd></div><div><dt>Hours</dt><dd><span class="tag xp-hrs">120 hours</span></dd></div></dl><p class="xp-body">Covered Dart, OOP, Flutter UI, state management, and MVVM. Worked with REST APIs, JSON, authentication, Git, and GitHub while building mobile app projects.</p><ul class="xp-tags" aria-label="What I covered"><li>Dart</li><li>OOP</li><li>Flutter UI</li><li>State management</li><li>MVVM</li><li>REST APIs</li><li>JSON</li><li>Authentication</li><li>Git &amp; GitHub</li></ul></div></article><article class="tl-i rv"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame 05</b><i></i></div><div class="xp-top"><span class="xp-logo"><img src="assets/logos/creativa.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span><div class="tt"><h3>UI/UX Design Diploma</h3><p class="org">Creativa Innovation Hubs</p></div></div><dl class="xp-props"><div><dt>Type</dt><dd>Diploma</dd></div><div><dt>Period</dt><dd>Nov 2025 – Feb 2026</dd></div><div><dt>Hours</dt><dd><span class="tag xp-hrs">63 hours</span></dd></div></dl><p class="xp-body">Covered user research, interviews, competitor analysis, personas, user stories, and information architecture. Practiced user flows, card sorting, wireframing, and Figma components.</p><ul class="xp-tags" aria-label="What I covered"><li>User research</li><li>Personas</li><li>User stories</li><li>Information architecture</li><li>User flows</li><li>Card sorting</li><li>Wireframing</li><li>Figma components</li></ul></div></article></div>
         </div>
       </section>
       <!-- ========== END: Experience ========== -->
@@ -842,12 +851,6 @@
                     ><span>Behance</span></a
                   >
                 </li>
-                <li>
-                  <a href="https://maps.app.goo.gl/3ocJD6Zgsym83tqk7" target="_blank" rel="noopener"
-                    ><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                      <use href="#i-pin" /></svg
-                    ><span data-i="kL">Location</span></a>
-                </li>
               </ul>
 
               <a
@@ -899,7 +902,7 @@
     <footer>
       <div class="wrap foot-in">
         <a href="#home" class="brand"
-          ><img class="blogo" src="assets/logo.svg" alt="" width="44" height="44" decoding="async" /></a>
+          ><span class="blogo" aria-hidden="true"></span></a>
         <p class="ft-c" data-i="foot">© 2026 Mohammed Shyiboub Hedhed (محمد شيبوب هدهد)</p>
         <p class="ft-t" data-i="fTag">Designed and built with care in Egypt</p>
         <a class="totop" href="#home"

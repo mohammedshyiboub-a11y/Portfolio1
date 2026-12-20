@@ -31,3 +31,13 @@ if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0]
 setTimeout(function(){pick(0,true)},300);
 setInterval(function(){if(vis&&Date.now()>pause)pick((cur_i+1)%ly.length,true)},4300);
 })();
+
+/* hero background drawings follow the pointer (and drift with scroll) at different depths */
+(function(){var h=document.querySelector(".hero"),g=h&&h.querySelector(".fgbg");if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var items=[].slice.call(g.querySelectorAll(".fd,.sel")),depth=items.map(function(_,i){return(i%3+1)*7*(i%2?-1:1)}),px=0,py=0,sy=0,busy=false;
+function paint(){busy=false;items.forEach(function(el,i){el.style.transform="translate3d("+(px*depth[i]).toFixed(1)+"px,"+(py*depth[i]+sy*(i%2?.05:-.05)).toFixed(1)+"px,0)"})}
+function ask(){if(!busy){busy=true;requestAnimationFrame(paint)}}
+h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;ask()});
+h.addEventListener("pointerleave",function(){px=py=0;ask()});
+addEventListener("scroll",function(){if(scrollY<innerHeight*1.5){sy=scrollY;ask()}},{passive:true});
+})();
