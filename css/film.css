@@ -1,0 +1,164 @@
+/* =====================================================================
+   INTRO FILM: "The Path I Didn't Expect" (72 s). Quiet and desaturated while
+   the story is hard (scenes 1-4), lime and alive once design appears (5-7).
+   Timing lives in each element's --d (delay, in seconds from scene start).
+   ===================================================================== */
+.intro{animation:inFail .01s linear 76s forwards}
+.film{--bar:clamp(46px,8vh,66px);--hi:#b6afc9;--fd:"Bricolage","Inter",system-ui,sans-serif;--fs:"InstrSerif",Georgia,serif;position:absolute;inset:0;background:#0e0a18;color:#f3eee9;overflow:hidden;direction:ltr;transition:opacity .4s}
+.intro.out .film{opacity:0}
+.intro[data-s="5"] .film,.intro[data-s="6"] .film,.intro[data-s="7"] .film{--hi:var(--lime)}
+.fglow{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,rgba(139,108,255,.13),transparent 70%);transition:opacity 2s}
+.intro[data-s="5"] .fglow,.intro[data-s="6"] .fglow,.intro[data-s="7"] .fglow{background:radial-gradient(60% 50% at 50% 40%,rgba(139,108,255,.3),transparent 70%),radial-gradient(40% 30% at 80% 90%,rgba(200,255,61,.14),transparent 70%)}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* letterbox bars: skip, timecode, progress */
+.fbar{position:absolute;inset-inline:0;z-index:5;height:var(--bar);background:#000;display:flex;align-items:center;gap:12px;padding-inline:clamp(14px,4vw,40px);font:500 .75rem/1 var(--mono);color:var(--tx2)}
+.fbar.top{top:0}.fbar.bot{bottom:0}
+.fbar img{width:28px;height:28px}
+.tc{margin-inline-start:auto}
+.f-skip{font:inherit;color:var(--tx);background:none;border:1px solid var(--ln2);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .25s,color .25s}
+.f-skip:hover,.f-skip:focus-visible{background:var(--lime);color:#12110a;border-color:transparent;outline:none}
+#inCount{color:var(--lime);font-weight:500}
+.f-line{flex:1;height:2px;background:rgba(243,238,233,.14);position:relative}
+.f-line i{position:absolute;inset:0;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.intro.paused *{animation-play-state:paused!important}
+
+/* scenes */
+.sn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);padding:calc(var(--bar) + 2vh) 6vw calc(var(--bar) + 20vh);text-align:center;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.sn.on{opacity:1;visibility:visible;transition:opacity .9s}
+@keyframes fade{to{opacity:1}}
+@keyframes fout{to{opacity:0}}
+@keyframes up{to{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:0}}
+.art{position:relative;height:clamp(110px,28vh,260px);display:grid;place-items:center;opacity:0}
+.on .art{animation:fade 1s .2s forwards}
+.art svg{height:100%;width:auto;overflow:visible}
+.photo{display:none;position:absolute;inset:0;margin:auto;width:min(80vw,420px);height:100%;background:center/cover;border-radius:8px}
+.art.has .photo{display:block}.art.has .fb-art{display:none}
+
+/* type */
+.t1{margin:0;font:700 clamp(2.1rem,7.4vw,5.6rem)/1 var(--fd);letter-spacing:-.04em}
+.t2{margin:0;font:italic 400 clamp(1.15rem,3.2vw,2rem)/1.2 var(--fs);color:var(--hi)}
+.ln{display:block;overflow:hidden;padding-block:.06em}
+.ln>span{display:block;transform:translateY(115%)}
+.on .ln>span{animation:up 1s var(--ease) var(--d) forwards}
+.ln.hi>span{color:var(--lime)}
+.caret{display:inline-block;width:.07em;height:.85em;margin-inline-start:.12em;background:var(--lime);vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+.vo{position:absolute;inset-inline:0;bottom:calc(var(--bar) + 3.5vh);margin:0 auto;max-width:min(88vw,820px);direction:rtl;text-align:center;font:500 clamp(.98rem,2.3vw,1.4rem)/1.75 "PlexAR","Inter",system-ui,sans-serif;color:#f3eee9;text-shadow:0 2px 18px #000;opacity:0}
+.on .vo{animation:fade .9s var(--d) forwards}
+.on .vo[style*="--o"]{animation:fade .9s var(--d) forwards,fout .8s var(--o) forwards}
+
+/* 1 the dream */
+.paper{width:min(72vw,300px);background:#f3eee9;color:#1a1428;padding:20px 22px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 30px 60px -20px #000;display:grid;gap:12px}
+.paper em{height:5px;width:85%;background:#d8d2de;border-radius:3px}.paper em+em{width:60%}
+.typed{display:block;overflow:hidden;white-space:nowrap;width:0;font:600 1rem/1.4 var(--mono);border-inline-end:2px solid #1a1428}
+.on .typed{animation:type 1.7s steps(20) 1s forwards}
+@keyframes type{to{width:20ch}}
+.glyphs{position:absolute;inset:-30% -35%;pointer-events:none}
+.glyphs i{position:absolute;font:italic 400 clamp(1.6rem,4vw,2.6rem) var(--fs);color:rgba(243,238,233,.16);animation:fl 7s ease-in-out infinite alternate}
+.glyphs i:nth-child(1){left:6%;top:14%}.glyphs i:nth-child(2){right:8%;top:8%;animation-delay:-2s}.glyphs i:nth-child(3){left:14%;bottom:10%;animation-delay:-4s}.glyphs i:nth-child(4){right:14%;bottom:16%;animation-delay:-1s}.glyphs i:nth-child(5){left:46%;top:-4%;animation-delay:-3s}
+@keyframes fl{to{transform:translateY(-14px) rotate(4deg)}}
+
+/* 2 the number */
+.slip{width:min(72vw,300px);padding:18px 20px;border:1px solid var(--ln2);border-radius:10px;background:rgba(243,238,233,.05);display:grid;gap:14px;font:500 .72rem/1 var(--mono);color:var(--tx3);text-align:start}
+.meter{display:block;height:6px;background:rgba(243,238,233,.12);border-radius:4px;overflow:hidden}
+.meter u{display:block;height:100%;width:80.37%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
+.on .meter u{animation:grow 3.6s .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:none}}
+.t1.num{font-size:clamp(4rem,18vw,11rem);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+
+/* 3 a different path */
+.ln-d{fill:none;stroke:var(--hi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .ln-d{animation:draw 2.4s .3s forwards}
+.liq{fill:rgba(200,255,61,.35);opacity:0}.on .liq{animation:fade 1s 2s forwards}
+.bub{fill:none;stroke:var(--lime);stroke-width:1.5;opacity:0}
+.on .bub{animation:rise 2.4s 2.4s infinite}.on .b2{animation-delay:3.1s}.on .b3{animation-delay:3.7s}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+
+/* 4 the question */
+.e4 .art{height:clamp(90px,22vh,200px)}
+.ln-s{fill:none;stroke:var(--tx2);stroke-width:2;stroke-linejoin:round}
+.fcur{fill:var(--lime);animation:blink 1s steps(1) infinite}
+
+/* 5 discovery: wireframe, then colour */
+.e5 .art{height:clamp(150px,36vh,330px)}
+.pf{opacity:0}.p1{fill:var(--violet)}.p2,.p3{fill:rgba(243,238,233,.14)}.p4{fill:var(--lime)}
+.on .pf{animation:fade .8s forwards}.on .p1{animation-delay:3.4s}.on .p2{animation-delay:3.7s}.on .p3{animation-delay:3.9s}.on .p4{animation-delay:4.2s}
+
+/* 6 the journey */
+.reel{width:min(86vw,560px);opacity:0}
+.on .reel{animation:fade 1s .2s forwards}
+.fl{font:500 .72rem/1 var(--mono);color:var(--tx2);margin-bottom:8px;text-align:start}.fl em{font-style:normal;color:var(--lime)}
+.fr{position:relative;aspect-ratio:16/10;border:1.5px solid var(--lime);border-radius:4px;background:#0a0712}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.on .fr img{animation:show 3.9s ease .8s forwards}.on .fr img:nth-of-type(2){animation-delay:4.5s}.on .fr img:nth-of-type(3){animation:showk 1s ease 8.2s forwards}
+@keyframes show{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+@keyframes showk{to{opacity:1}}
+.words{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.4vw,28px);font:700 clamp(1.6rem,6vw,4.2rem)/1 var(--fd);letter-spacing:-.03em}
+.words span{color:rgba(243,238,233,.2)}
+.on .words span{animation:lit 3.7s var(--d) both}.on .words .last{animation:litk .8s var(--d) both}
+@keyframes lit{0%{color:rgba(243,238,233,.2)}12%,88%{color:var(--lime)}100%{color:rgba(243,238,233,.2)}}
+@keyframes litk{to{color:var(--lime)}}
+
+/* 7 this is my story */
+.nm{margin:0;font:700 clamp(1.6rem,5.4vw,3.6rem)/1.1 var(--fd);letter-spacing:-.03em}
+.jobt{color:var(--lime)}
+.slogan{margin:0;font:500 .8rem/1 var(--mono);letter-spacing:.14em;color:var(--tx2);opacity:0}
+.on .slogan{animation:fade 1s var(--d) forwards}
+.quote{position:absolute;inset-inline:0;bottom:calc(var(--bar) + 5vh);margin:0 auto;max-width:min(88vw,700px);font:italic 400 clamp(1.1rem,2.8vw,1.7rem)/1.4 var(--fs);color:var(--lime);opacity:0}
+.on .quote{animation:fade 1.2s var(--d) forwards}
+@media(prefers-reduced-motion:reduce){.grain,.glyphs i{animation:none}}
+.fbar span,.f-skip{white-space:nowrap}
+@media(max-width:520px){.fbar.top>span[data-i]{display:none}.fbar{gap:8px}}
+
+.film,.sn,.glow,.fglow{top:0;right:0;bottom:0;left:0}
+.fbar{left:0;right:0}.vo,.quote{left:0;right:0}
+@media(prefers-reduced-motion:reduce){.fglow{transition:none}.ln>span{animation-duration:.01s!important}}
+
+/* ===== compatibility: old iPhones / Android WebViews / in-app browsers (no inset, no aspect-ratio) ===== */
+.intro,.in-lime,.photo,.fr img,.f-line i,.grain{top:0;left:0}
+.photo{right:0;bottom:0}
+.intro{right:0;bottom:0;width:100%;height:100%;touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+.in-lime,.fr img,.f-line i{right:0;bottom:0;width:100%;height:100%}
+.grain{width:200%;height:200%;top:-50%;left:-50%}
+.glyphs{top:-30%;bottom:-30%;left:-35%;right:-35%}
+.film{width:100%;height:100%}
+.fbar{width:100%}
+.intro.paused{animation-play-state:paused}
+.sn,.film,.fglow{-webkit-backface-visibility:hidden}
+@supports not (aspect-ratio:1){.fr{height:0;padding-top:62.5%}}
+@supports not (inset:0){.f-line i{display:block}}
+
+/* ===== cinematic pass: characters, light, atmosphere, camera ===== */
+.film .sn .art{height:clamp(150px,34vh,310px)}
+.film .sn.e7 .art{height:clamp(110px,24vh,210px)}
+.on .art{animation:fade 1s .2s forwards,cam 16s ease-out forwards}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.1)}}
+.st{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.brt{animation:br 3.2s ease-in-out infinite}
+@keyframes br{50%{transform:translateY(-2.5px)}}
+.sag{animation:sag 5s 1s ease-in-out forwards}@keyframes sag{to{transform:translateY(5px) rotate(1.5deg)}}
+.walk{animation:wk 7s ease-out forwards}
+@keyframes wk{from{transform:translateY(60px)}to{transform:none}}
+.dr{opacity:0}.on .dr{animation:fade 1s var(--d,2s) forwards}.st circle.dr{fill:rgba(243,238,233,.25)}
+.pl{animation:pls 4s ease-in-out infinite alternate}@keyframes pls{to{opacity:.55}}
+.qm{animation:pls 2s ease-in-out infinite alternate}
+.fog{animation:fg 9s ease-in-out infinite alternate}@keyframes fg{to{transform:translateX(-40px)}}
+.fl2{animation:fy 5s ease-in-out infinite alternate}.fl2.b{animation-delay:-2s}.fl2.c{animation-delay:-3.5s}
+@keyframes fy{to{transform:translateY(-9px) rotate(1.5deg)}}
+.on .st{animation:fade 1s forwards}
+/* atmosphere */
+.rays{position:absolute;inset:-30%;pointer-events:none;mix-blend-mode:screen;opacity:.16;background:conic-gradient(from 200deg at 50% 0,transparent 0 8%,#fff 11%,transparent 14% 30%,#fff 33%,transparent 36% 60%,#c8ff3d 63%,transparent 66%);filter:blur(22px);animation:rs 26s linear infinite alternate}
+@keyframes rs{to{transform:rotate(14deg)}}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(2px 2px at 12% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 30% 70%,#fff8,transparent),radial-gradient(2px 2px at 55% 22%,#fff7,transparent),radial-gradient(1.5px 1.5px at 72% 60%,#fff9,transparent),radial-gradient(2px 2px at 88% 35%,#fff8,transparent),radial-gradient(1.5px 1.5px at 44% 88%,#fff7,transparent);background-size:100% 100%;animation:ds 18s linear infinite}
+@keyframes ds{from{transform:translateY(0)}to{transform:translateY(-6%)}}
+.bk{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90px 90px at 18% 72%,rgba(139,108,255,.22),transparent),radial-gradient(140px 140px at 82% 24%,rgba(200,255,61,.1),transparent),radial-gradient(70px 70px at 70% 80%,rgba(243,238,233,.08),transparent);animation:fy 11s ease-in-out infinite alternate}
+/* colour grade: cold + desaturated while hard, warm + vivid once design appears */
+.film{filter:saturate(.5) contrast(1.08) brightness(.95);transition:filter 2.5s,opacity .4s}
+.intro[data-s="4"] .film{filter:saturate(.35) contrast(1.12) brightness(.85)}
+.intro[data-s="5"] .film,.intro[data-s="6"] .film,.intro[data-s="7"] .film{filter:saturate(1.15) contrast(1.05)}
+.intro[data-s="7"] .fglow{background:radial-gradient(70% 55% at 50% 70%,rgba(200,255,61,.28),transparent 70%),radial-gradient(60% 50% at 50% 30%,rgba(139,108,255,.3),transparent 70%)}
+@media(prefers-reduced-motion:reduce){.rays,.dust,.bk,.brt,.fl2,.walk{animation:none}}

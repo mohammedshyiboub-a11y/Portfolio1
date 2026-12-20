@@ -49,27 +49,21 @@ const url = { en: site + "/", ar: site + "/ar/" };
 
 /* ----- same markup as main.js (item / marquee / skills / tags) ----- */
 function item(x, L, base, d, i) {
-  const hoursLabel = L === "ar" ? " ساعة" : " hours";
-  const n = String(i + 1).padStart(2, "0");
+  const hoursLabel = L === "ar" ? " ساعة" : " h";
+  const last = String(x.date).split("–").pop().trim();
+  const big = x.current ? (L === "ar" ? "الآن" : "Now") : last.replace(/\d{4}/, "").trim() || last;
   const logo = x.logo
-    ? `<span class="xp-logo"><img src="${base}assets/logos/${x.logo}.png" alt="" width="72" height="72" loading="lazy" decoding="async"><i class="xp-cmp" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg></i></span>`
+    ? `<span class="xp-logo"><img src="${base}assets/logos/${x.logo}.png" alt="" width="72" height="72" loading="lazy" decoding="async"></span>`
     : "";
-  const status = x.current ? `<span class="xp-st on"><i aria-hidden="true"></i>${esc(d.eNow)}</span>` : "";
-  const row = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
-  const props =
-    row(d.eT2, esc(x.kind || "")) +
-    row(d.eP, esc(x.date)) +
-    (x.hours ? row(d.eH, `<span class="tag xp-hrs">${x.hours}${hoursLabel}</span>`) : "");
+  const check = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const status = x.current
+    ? `<span class="xp-st on"><i aria-hidden="true"></i>${esc(d.eNow)}</span>`
+    : x.done
+      ? `<span class="xp-st fin">${check}${esc(d.eDone)}</span>`
+      : "";
+  const hrs = x.hours ? `<span class="xp-hrs">${x.hours}${hoursLabel}</span>` : "";
   const tags = (x.tags || []).map((t) => `<li>${esc(t)}</li>`).join("");
-  return `<article class="tl-i rv${x.current ? " now" : ""}"><i class="dot" aria-hidden="true"></i><div class="card xp"><div class="xp-bar" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Frame ${n}</b><i></i>${status}</div><div class="xp-top">${logo}<div class="tt"><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p></div></div><dl class="xp-props">${props}</dl><p class="xp-body">${esc(x.body)}</p>${tags ? `<ul class="xp-tags" aria-label="${esc(d.eTg)}">${tags}</ul>` : ""}</div></article>`;
-}
-function xpStats(D) {
-  const ex = D.experience,
-    d = D.ui,
-    hours = ex.reduce((n, x) => n + (parseInt(x.hours, 10) || 0), 0),
-    cur = ex.filter((x) => x.current).length;
-  const c = (n, l) => `<div class="xs"><b>${n}</b><span>${esc(l)}</span></div>`;
-  return c(ex.length, d.eK1) + c(hours, d.eK2) + c(cur, d.eK3);
+  return `<article class="tl-i rv${x.current ? " now" : ""}${x.done ? " fin" : ""}"><i class="dot" aria-hidden="true"></i><div class="xp"><div class="xp-when"><b aria-hidden="true">${esc(big)}</b><span>${esc(x.date)}</span>${hrs}</div><div class="xp-main"><div class="xp-top">${logo}<div class="tt"><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p></div>${status}</div><p class="xp-body">${esc(x.body)}</p>${tags ? `<ul class="xp-tags" aria-label="${esc(d.eTg)}">${tags}</ul>` : ""}</div></div></article>`;
 }
 function seoHead(L) {
   const D = LANG[L],
@@ -204,7 +198,6 @@ function page(L) {
     if (!h.includes(needle)) throw new Error("Missing container #" + id);
     h = h.replace(needle, `id="${id}">${html}</div>`);
   };
-  fill("xpStats", xpStats(D));
   fill("tl", D.experience.map((x, i) => item(x, L, base, D.ui, i)).join(""));
   fill(
     "sk",
