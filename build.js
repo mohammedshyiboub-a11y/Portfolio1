@@ -47,58 +47,21 @@ const esc = (t) =>
     .replace(/"/g, "&quot;");
 const url = { en: site + "/", ar: site + "/ar/" };
 
-/* ----- real pixel size of a JPEG, so the declared size always matches the file ----- */
-function jpegSize(rel) {
-  const b = fs.readFileSync(path.join(ROOT, rel));
-  let i = 2;
-  while (i < b.length) {
-    if (b[i] !== 0xff) { i++; continue; }
-    const m = b[i + 1];
-    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc)
-      return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
-    i += 2 + b.readUInt16BE(i + 2);
-  }
-  throw new Error("Cannot read size of " + rel);
-}
-const PROFILE_IMG = "assets/images/profile.jpg";
-const profileSize = jpegSize(PROFILE_IMG);
-/* the three projects exactly as they appear on the page (same order, same image, same link) */
-const PROJECTS = [
-  { k: "p3", tag: 2, img: "assets/images/project-uns.jpg", alt: "altP3", date: "2026-11",
-    link: "https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience" },
-  { k: "p2", tag: 1, img: "assets/images/project-learnverse.jpg", alt: "altP2", date: "2026-11",
-    link: "https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow" },
-  { k: "p1", tag: 0, img: "assets/images/project-mazaq.jpg", alt: "altP1",
-    link: "https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study" },
-];
-
 /* ----- same markup as main.js (item / marquee / skills / tags) ----- */
 function item(x, L, base) {
   const hoursLabel = L === "ar" ? " ساعة" : " hours";
-  const tag = x.hours
-    ? `<span class="tag"><span class="cn" data-c="${x.hours}">${x.hours}</span>${hoursLabel}</span>`
-    : "";
+  const tag = x.hours ? `<span class="tag">${x.hours}${hoursLabel}</span>` : "";
   const lg = x.logo
-    ? `<img class="lg" src="${base}assets/logos/${x.logo}.png" alt="" width="60" height="60" loading="lazy">`
+    ? `<img class="lg" src="${base}assets/logos/${x.logo}.png" alt="" width="56" height="56" loading="lazy">`
     : "";
-  return `<div class="card rv${x.current ? " now" : ""}${x.logo ? " hl" : ""}"><div class="ch">${lg}<div class="ct"><h3>${esc(x.title)}</h3><div class="meta"><span>${esc(x.org)}</span><span>${esc(x.date)}</span>${tag}</div></div></div><p>${esc(x.body)}</p></div>`;
+  return `<article class="tl-i rv${x.current ? " now" : ""}"><i class="dot" aria-hidden="true"></i><div class="card"><div class="ch">${lg}<div class="tt"><h3>${esc(x.title)}</h3><div class="meta"><span class="org">${esc(x.org)}</span><span class="date">${esc(x.date)}</span>${tag}</div></div></div><p>${esc(x.body)}</p></div></article>`;
 }
 function seoHead(L) {
   const D = LANG[L],
     d = D.ui,
     c = cfg[L],
     other = L === "en" ? "ar" : "en";
-  const img = site + "/" + PROFILE_IMG;
-  const imgObj = {
-    "@type": "ImageObject",
-    "@id": url[L] + "#photo",
-    url: img,
-    contentUrl: img,
-    width: profileSize.w,
-    height: profileSize.h,
-    caption: d.altPhoto,
-    inLanguage: L,
-  };
+  const img = site + "/assets/images/profile.jpg";
   const knows = [].concat(D.skills[0].items, D.tech[0].items, D.tech[1].items);
   const personId = url.en + "#person";
   const graph = [
@@ -110,7 +73,7 @@ function seoHead(L) {
       jobTitle: L === "ar" ? "مصمم UI/UX" : "UI/UX Designer",
       description: c.description,
       url: url[L],
-      image: imgObj,
+      image: img,
       sameAs: cfg.sameAs,
       address: {
         "@type": "PostalAddress",
@@ -138,35 +101,34 @@ function seoHead(L) {
       inLanguage: L,
       isPartOf: { "@id": url[L] + "#website" },
       mainEntity: { "@id": personId },
-      primaryImageOfPage: { "@id": url[L] + "#photo" },
+      primaryImageOfPage: img,
     },
-    ...PROJECTS.map((p) => {
-      const sz = jpegSize(p.img),
-        src = site + "/" + p.img;
-      const o = {
-        "@type": "CreativeWork",
-        "@id": url[L] + "#" + p.k,
-        name: d[p.k + "T"],
-        description: d[p.k + "D"],
-        inLanguage: L,
-        image: {
-          "@type": "ImageObject",
-          url: src,
-          contentUrl: src,
-          width: sz.w,
-          height: sz.h,
-          caption: d[p.alt],
-        },
-        thumbnailUrl: src,
-        keywords: LANG[L].projectTags[p.tag].join(", "),
-        author: { "@id": personId },
-        creator: { "@id": personId },
-        url: p.link,
-        mainEntityOfPage: p.link,
-      };
-      if (p.date) o.datePublished = p.date;
-      return o;
-    }),
+    {
+      "@type": "CreativeWork",
+      name: d.p3T,
+      datePublished: "2026-11",
+      description: d.p3D,
+      inLanguage: L,
+      author: { "@id": personId },
+      url: "https://www.behance.net/gallery/259194901/Uns-Redefining-the-Quran-Learning-Experience",
+    },
+    {
+      "@type": "CreativeWork",
+      name: d.p2T,
+      datePublished: "2026-11",
+      description: d.p2D,
+      inLanguage: L,
+      author: { "@id": personId },
+      url: "https://www.behance.net/gallery/258550841/LearnVerse-A-Smarter-Way-to-Learn-and-Grow",
+    },
+    {
+      "@type": "CreativeWork",
+      name: d.p1T,
+      description: d.p1D,
+      inLanguage: L,
+      author: { "@id": personId },
+      url: "https://www.behance.net/gallery/251943223/Mazaq-Food-Delivery-App-UXUI-Case-Study",
+    },
   ];
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
     /</g,
@@ -190,15 +152,13 @@ function seoHead(L) {
     `<meta property="og:locale" content="${c.ogLocale}">`,
     `<meta property="og:locale:alternate" content="${cfg[other].ogLocale}">`,
     `<meta property="og:image" content="${img}">`,
-    `<meta property="og:image:width" content="${profileSize.w}">`,
-    `<meta property="og:image:height" content="${profileSize.h}">`,
-    `<meta property="og:image:type" content="image/jpeg">`,
+    `<meta property="og:image:width" content="520">`,
+    `<meta property="og:image:height" content="520">`,
     `<meta property="og:image:alt" content="${esc(d.altPhoto)}">`,
     `<meta name="twitter:card" content="summary">`,
     `<meta name="twitter:title" content="${esc(c.title)}">`,
     `<meta name="twitter:description" content="${esc(c.description)}">`,
     `<meta name="twitter:image" content="${img}">`,
-    `<meta name="twitter:image:alt" content="${esc(d.altPhoto)}">`,
     `<link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">`,
     `<link rel="icon" href="{{BASE}}assets/favicon-48.png" type="image/png" sizes="48x48">`,
     `<link rel="apple-touch-icon" href="{{BASE}}assets/apple-touch-icon.png">`,
@@ -224,27 +184,18 @@ function page(L) {
   /* counters show their final number even without JavaScript */
   h = h.replace(/data-n="(\d+)"([^>]*)>0</g, 'data-n="$1"$2>$1<');
 
-  /* lists that main.js also draws */
-  const chips = (a, n) =>
-    a
-      .map((s) => `<span>${esc(s)}</span>`)
-      .join("")
-      .repeat(n || 4);
-  /* marquee: row 1 = design skills, row 2 = professional skills (technical skills have their own section) */
-  const row2 = D.skills[1].items;
   const fill = (id, html) => {
     const needle = `id="${id}"></div>`;
     if (!h.includes(needle)) throw new Error("Missing container #" + id);
     h = h.replace(needle, `id="${id}">${html}</div>`);
   };
-  /* marquee removed: skills already have their own section */
   fill("tl", D.experience.map((x) => item(x, L, base)).join(""));
   fill(
     "sk",
     D.skills
       .map(
-        (g) =>
-          `<div class="skr rv"><h3>${esc(g.title)}</h3><div class="skc">${g.items.map((s, i) => `<span${i < (g.core || 0) ? ' class="pr"' : ""}>${esc(s)}</span>`).join("")}</div></div>`,
+        (g, gi) =>
+          `<div class="skg${gi === 0 ? " main" : ""} rv"><h3>${esc(g.title)}</h3><ul class="chips">${g.items.map((s, i) => `<li${i < (g.core || 0) ? ' class="pr"' : ""}>${esc(s)}</li>`).join("")}</ul></div>`,
       )
       .join(""),
   );
@@ -253,16 +204,48 @@ function page(L) {
     D.tech
       .map(
         (g) =>
-          `<div class="card rv"><h3>${esc(g.title)}</h3><div class="skc">${g.items.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>`,
+          `<div class="skg rv"><h3>${esc(g.title)}</h3><ul class="chips">${g.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`,
       )
       .join(""),
   );
+  /* skills marquee (decorative, duplicated so the loop has no gap) */
+  const mqItems = D.skills[0].items.concat(D.skills[1].items);
+  const mqSet = mqItems.map((x) => `<span>${esc(x)}</span><b class="dt"></b>`).join("");
+  fill("mq", mqSet + mqSet);
+  const mqSet2 = mqItems.slice().reverse().map((x) => `<span>${esc(x)}</span><b>●</b>`).join("");
+  fill("mq2", mqSet2 + mqSet2);
   h = h.replace(
     /<div class="pt" data-t="(\d)"><\/div>/g,
     (m, i) =>
       `<div class="pt" data-t="${i}">${D.projectTags[+i].map((x) => `<span>${esc(x)}</span>`).join("")}</div>`,
   );
-  h = h.replace('<span id="rot"></span>', `<span id="rot">${esc(D.rotating[0])}</span>`);
+  h = h.replace(
+    '<span id="rot"></span>',
+    `<span id="rot" data-lines="${esc(JSON.stringify(D.rotating))}">${esc(D.rotating[0])}</span>`,
+  );
+  /* hero name: one masked span per word (words, never letters, so Arabic keeps joining) */
+  const words = d.name.split(/\s+/);
+  h = h.replace(
+    "{{NAME}}",
+    words
+      .map(
+        (w, i) =>
+          `<span class="w${i === words.length - 1 ? " last" : ""}"><i style="--d:${i + 1}">${esc(w)}</i></span>`,
+      )
+      .join(" "),
+  );
+  h = h.replace("{{NAME_PLAIN}}", words.map((w) => `<span>${esc(w)}</span>`).join(" "));
+  /* intro: the six UX phases (same words as the process list) */
+  h = h.replace("{{PHASES}}", JSON.stringify([d.vp1, d.vp2, d.vp3, d.vp4, d.vp5, d.vp6]).replace(/</g, "\\u003c"));
+  /* font preloads */
+  const pre = (f) =>
+    `<link rel="preload" href="${base}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`;
+  h = h.replace(
+    "{{PRELOAD}}",
+    (rtl ? ["readex-ar.woff2", "plex-ar-400.woff2", "inter.woff2"] : ["bricolage.woff2", "inter.woff2"])
+      .map(pre)
+      .join("\n    "),
+  );
 
   /* page-level placeholders */
   h = h
@@ -291,20 +274,15 @@ fs.writeFileSync(path.join(ROOT, "ar/index.html"), page("ar"));
 
 const today = new Date().toISOString().slice(0, 10);
 const alt = (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url[l]}"/>`;
-const imgTag = (l) =>
-  [{ f: PROFILE_IMG, t: LANG[l].ui.altPhoto }]
-    .concat(PROJECTS.map((p) => ({ f: p.img, t: LANG[l].ui[p.alt] })))
-    .map((x) => `    <image:image>\n      <image:loc>${site}/${x.f}</image:loc>\n      <image:title>${esc(x.t)}</image:title>\n    </image:image>`)
-    .join("\n");
 const sm = ["en", "ar"]
   .map(
     (l) =>
-      `  <url>\n    <loc>${url[l]}</loc>\n    <lastmod>${today}</lastmod>\n${alt("en")}\n${alt("ar")}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url.en}"/>\n${imgTag(l)}\n  </url>`,
+      `  <url>\n    <loc>${url[l]}</loc>\n    <lastmod>${today}</lastmod>\n${alt("en")}\n${alt("ar")}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url.en}"/>\n  </url>`,
   )
   .join("\n");
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sm}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`,
 );
 fs.writeFileSync(
   path.join(ROOT, "robots.txt"),
