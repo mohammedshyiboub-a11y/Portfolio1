@@ -293,3 +293,15 @@
 .gate p{margin:0;font:italic 400 clamp(1.8rem,6vw,3.6rem) var(--fs);color:#f6dfae;text-shadow:0 4px 24px #000}
 .gate .btn{width:auto}
 .run .gate{opacity:0;visibility:hidden}
+
+/* work montage: size the frame by screen height too, so its label and top edge never hide under the top bar */
+.reel{width:min(86vw,560px,max(240px,calc((78vh - 2 * var(--bar) - 130px) * 1.6)))}
+
+/* cinema entrance (canvas drawn by js/intro.js) */
+.curtain.has-hall{z-index:5}
+.has-hall>i{display:none}
+.hall{position:absolute;top:0;left:0;width:100%;height:100%;transition:opacity .7s}
+.has-hall .gate{justify-content:flex-end;gap:14px;padding-bottom:5vh}
+.has-hall.entering .gate{opacity:0;visibility:hidden}
+.has-hall.arrived .hall{opacity:0}
+.intro.wait .film{filter:none}
