@@ -30,12 +30,12 @@
         var q = location.search;
         var play = /[?&]intro=1/.test(q) || (!seen && !/[?&]intro=0/.test(q));
         if (play) d.classList.add("intro-on");
-        setTimeout(
+        window.__introT = setTimeout(
           function () {
             d.classList.remove("intro-on");
             d.classList.add("go");
           },
-          play ? 80000 : 1800,
+          play ? 85000 : 1800,
         );
       })();
     </script>
@@ -78,11 +78,11 @@
     <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ========== END: Fonts ========== -->
 
-    <link rel="stylesheet" href="../css/site.css?v=20261220b" />
-    <link rel="stylesheet" href="../css/pro.css?v=20261220b" />
-    <link rel="stylesheet" href="../css/v13.css?v=20261220b" />
-    <link rel="stylesheet" href="../css/experience.css?v=20261220b" />
-    <link rel="stylesheet" href="../css/film.css?v=20261220b" />
+    <link rel="stylesheet" href="../css/site.css?v=20261221i" />
+    <link rel="stylesheet" href="../css/pro.css?v=20261221i" />
+    <link rel="stylesheet" href="../css/v13.css?v=20261221i" />
+    <link rel="stylesheet" href="../css/experience.css?v=20261221i" />
+    <link rel="stylesheet" href="../css/film.css?v=20261221i" />
 
     <noscript
       ><style>
@@ -234,10 +234,10 @@
     <a class="skip" href="#main" data-i="skipC">تخطي إلى المحتوى</a>
 
     <!-- ========== START: Intro ==========
-     "The Path I Didn't Expect": a 72-second silent film (English on screen, Arabic voice-over as captions).
+     "The Path I Didn't Expect": a 74-second silent film (English on screen, Arabic voice-over as captions).
      Logic: js/intro.js - styles: css/film.css. Plays on every fresh load; ?intro=0 skips, ?intro=1 forces.
      Real photos (optional): drop result.jpg / faculty.jpg / first-design.jpg into assets/film/ and they replace the drawn art. -->
-    <div class="intro" id="intro" role="region" aria-label="Intro film" data-s="0">
+    <div class="intro wait" id="intro" role="region" aria-label="Intro film" data-s="0">
       <div class="in-lime"></div>
       <div class="film" id="film">
         <div class="fglow"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -245,55 +245,51 @@
 <radialGradient id="gl"><stop offset="0" stop-color="#c8ff3d" stop-opacity=".95"/><stop offset="1" stop-color="#c8ff3d" stop-opacity="0"/></radialGradient>
 <radialGradient id="sn"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#c8ff3d"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></radialGradient>
 <symbol id="p" viewBox="-40 -90 80 180"><rect x="-16" y="40" width="14" height="48" rx="6" fill="#120c20"/><rect x="2" y="40" width="14" height="48" rx="6" fill="#120c20"/><rect x="-31" y="-42" width="11" height="46" rx="5.5" fill="currentColor" opacity=".8"/><rect x="20" y="-42" width="11" height="46" rx="5.5" fill="currentColor" opacity=".8"/><path d="M-22-44q0-9 10-9h24q10 0 10 9v52q0 6-6 6h-32q-6 0-6-6z" fill="currentColor"/><rect x="-5" y="-58" width="10" height="10" fill="#e9b99a"/><circle cy="-68" r="15" fill="#e9b99a"/><path d="M-16-70a16 16 0 0 1 32 0q-8-7-16-4-8-3-16 4z" fill="#1b1330"/></symbol>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9ae" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9ae" stop-opacity=".03"/></linearGradient>
 </defs></svg>
 <div class="bk"></div><div class="rays"></div><div class="dust"></div>
-<div class="grain"></div>
-        <div class="fbar top"><img src="../assets/logo.svg" alt="" width="32" height="32" /><span data-i="iT">معرض أعمال 2026</span><span class="tc" id="inTc">00:00 / 01:12</span><button class="f-skip" id="inSkip" type="button" data-i="iSkip">تخطي المقدمة</button></div>
+<div class="grain"></div><div class="flare"></div><div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><em class="rec">REC</em><em class="lens" id="inCam">CAM A, 35mm</em><u class="focus"></u><svg class="cam" viewBox="0 0 80 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><g class="reel1"><circle cx="20" cy="14" r="11"/><path d="M20 3v22M9 14h22"/></g><g class="reel1"><circle cx="46" cy="14" r="11"/><path d="M46 3v22M35 14h22"/></g><rect x="8" y="27" width="50" height="24" rx="4"/><path d="M58 34l18-7v24l-18-7z"/></g></svg></div><div class="slate"><div class="clap"><i></i><strong>THE PATH I DIDN’T EXPECT</strong><span>SCENE 1 / TAKE 1</span><span>DIRECTED BY M. SHYIBOUB</span></div></div><div class="count"><b>3</b><b>2</b><b>1</b></div>
+        <div class="fbar top"><img src="../assets/logo.svg" alt="" width="32" height="32" /><span data-i="iT">معرض أعمال 2026</span><span class="tc" id="inTc">00:00 / 01:14</span><button class="f-skip" id="inSkip" type="button" data-i="iSkip">تخطي المقدمة</button></div>
 
-        <section class="sn e1"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><ellipse cx="200" cy="228" rx="150" ry="8" fill="#000" opacity=".45"/><g class="brt"><use href="#p" x="150" y="72" width="56" height="126" style="color:#8b6cff"/></g><rect x="112" y="158" width="176" height="46" fill="#1b1430"/><rect x="104" y="150" width="192" height="10" rx="3" fill="#2d2250"/><path d="M216 150l9-38h44l9 38z" fill="#171028" stroke="#c8ff3d" stroke-opacity=".7"/><ellipse cx="247" cy="132" rx="40" ry="26" fill="url(#gl)" opacity=".5" class="pl"/><circle cx="226" cy="84" r="4" class="dr" style="--d:1.6s"/><circle cx="238" cy="68" r="6" class="dr" style="--d:1.9s"/><g class="dr" style="--d:2.3s"><ellipse cx="292" cy="36" rx="52" ry="28" fill="rgba(243,238,233,.09)" stroke="rgba(243,238,233,.4)"/><rect x="276" y="24" width="32" height="24" rx="3" fill="none" stroke="#c8ff3d" stroke-width="2"/><path d="M282 24v-7M292 24v-7M302 24v-7M282 48v7M292 48v7M302 48v7" stroke="#c8ff3d" stroke-width="2"/></g></svg></div>
-          <h2 class="t1"><span class="ln"><span style="--d:0.8s">I HAD A DREAM.</span></span></h2>
-          <p class="t2"><span class="ln"><span style="--d:2.2s">COMPUTER ENGINEERING.</span></span></p>
-          <p class="vo" dir="rtl" style="--d:3s">كان عندي حلم... كنت عايز أبقى مهندس حاسبات. كنت متخيل نفسي في عالم التكنولوجيا وببني حاجات بإيدي.</p>
+        <section class="sn e1"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><ellipse cx="200" cy="228" rx="150" ry="8" fill="#000" opacity=".45"/><g class="brt"><use href="#p" x="150" y="72" width="56" height="126" style="color:#8b6cff"/></g><rect x="112" y="158" width="176" height="46" fill="#1b1430"/><rect x="104" y="150" width="192" height="10" rx="3" fill="#2d2250"/><path d="M216 150l9-38h44l9 38z" fill="#171028" stroke="#c8ff3d" stroke-opacity=".7"/><ellipse cx="247" cy="132" rx="40" ry="26" fill="url(#gl)" opacity=".5" class="pl"/><circle cx="226" cy="84" r="4" class="dr" style="--d:6.1s"/><circle cx="238" cy="68" r="6" class="dr" style="--d:6.4s"/><g class="dr" style="--d:6.8s"><ellipse cx="292" cy="36" rx="52" ry="28" fill="rgba(243,238,233,.09)" stroke="rgba(243,238,233,.4)"/><rect x="276" y="24" width="32" height="24" rx="3" fill="none" stroke="#c8ff3d" stroke-width="2"/><path d="M282 24v-7M292 24v-7M302 24v-7M282 48v7M292 48v7M302 48v7" stroke="#c8ff3d" stroke-width="2"/></g></svg></div>
+          <h2 class="t1"><span class="ln"><span style="--d:5.3s">I HAD A DREAM.</span></span></h2>
+          <p class="t2"><span class="ln"><span style="--d:6.7s">ENGINEERING, COMPUTER DEPARTMENT.</span></span></p>
+          <p class="vo" dir="rtl" style="--d:6.5s">كان حلمي أدخل كلية الهندسة، قسم حاسبات.</p>
         </section>
 
         <section class="sn e2"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><polygon points="200,0 112,232 288,232" fill="url(#bm)" class="pl"/><ellipse cx="200" cy="228" rx="150" ry="8" fill="#000" opacity=".45"/><g class="sag"><use href="#p" x="172" y="66" width="56" height="126" style="color:#6f5bd0"/><g transform="rotate(-8 200 140)"><rect x="186" y="122" width="30" height="38" rx="2" fill="#f3eee9"/><path d="M191 132h20M191 140h14M191 148h18" stroke="#b6afc9" stroke-width="2"/></g></g></svg><div class="photo" data-photo="../assets/film/result.jpg"></div></div>
           <h2 class="t1 num"><b id="inNum">0.00</b>%</h2>
-          <p class="t2"><span class="ln"><span style="--d:5s">A NUMBER THAT CHANGED MY DIRECTION.</span></span></p>
-          <p class="vo" dir="rtl" style="--d:5.6s;--o:14.6s">اجتهدت واستنيت النتيجة... 80.37%. لكن للأسف، ماكانش كفاية عشان أوصل لكلية هندسة حاسبات.</p>
+          <p class="t2"><span class="ln"><span style="--d:3.4s">A NUMBER THAT CHANGED MY DIRECTION.</span></span></p>
+          <p class="vo" dir="rtl" style="--d:3.8s">لكن المجموع كان له رأي تاني.</p>
         </section>
 
-        <section class="sn e3"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><path d="M40 234L176 148h48l136 86z" fill="#1b1430"/><path d="M196 148L100 234M204 148l96 86" stroke="rgba(243,238,233,.25)" stroke-dasharray="6 8" fill="none"/><rect x="182" y="84" width="36" height="66" rx="18" fill="url(#gl)" class="pl"/><path d="M62 98h14M66 98v28l-14 30a4 4 0 0 0 4 6h36a4 4 0 0 0 4-6l-14-30V98" fill="none" stroke="#b6afc9" stroke-width="2"/><g class="walk"><use href="#p" x="172" y="104" width="32" height="72" style="color:#8b6cff"/></g></svg><div class="photo" data-photo="../assets/film/faculty.jpg"></div></div>
-          <h2 class="t1"><span class="ln"><span style="--d:1s">A DIFFERENT PATH.</span></span></h2>
-          <p class="t2"><span class="ln"><span style="--d:2.4s">FACULTY OF SCIENCE.</span></span></p>
-          <p class="vo" dir="rtl" style="--d:3.6s">دخلت كلية علوم... وبدأت طريق ماكنتش مخططله. طريق مختلف تمامًا عن اللي كنت راسمه في خيالي.</p>
-        </section>
-
+        <section class="sn ph e3"><figure class="shot" style="--s:0s;--n:6s"><img class="bg" src="../assets/film/science.jpg" alt=""/><img class="fg" src="../assets/film/science.jpg" alt=""/></figure><h2 class="t1"><span class="ln"><span style="--d:.8s">FACULTY OF SCIENCE.</span></span></h2><p class="vo" dir="rtl" style="--d:1.6s">دخلت علوم... طريق ماكنتش مخططله.</p></section>
+        <section class="sn ph lab"><figure class="shot" style="--s:0s;--n:3.2s"><img class="bg" src="../assets/film/savco-door.jpg" alt=""/><img class="fg" src="../assets/film/savco-door.jpg" alt=""/></figure><figure class="shot" style="--s:3s;--n:6s"><img class="bg" src="../assets/film/savco-lab.jpg" alt=""/><img class="fg" src="../assets/film/savco-lab.jpg" alt=""/></figure><svg class="eqs" viewBox="0 0 400 240" aria-hidden="true"><text class="eq" x="6" y="50" style="--d:4.4s">NaOH + HCl → NaCl + H₂O</text><text class="eq" x="290" y="100" style="--d:5.4s">C₁V₁ = C₂V₂</text><text class="eq" x="20" y="150" style="--d:6.4s">pH = −log[H⁺]</text></svg><h2 class="t1"><span class="ln"><span style="--d:.8s">TRAINING AT SAVCO.</span></span></h2><p class="vo" dir="rtl" style="--d:1.6s">وكان ليا تدريب في معمل الجودة بسافكو للزيوت النباتية... هناك اتعلمت إن كل نقطة بتفرق.</p></section>
         <section class="sn e4"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><path d="M0 214h400v26H0z" fill="#150f24"/><ellipse cx="200" cy="228" rx="150" ry="8" fill="#000" opacity=".45"/><path d="M128 214l120 10-108-4z" fill="#000" opacity=".4"/><rect x="262" y="70" width="6" height="150" fill="#3a2f5c"/><path d="M268 80l44 10-44 12zM262 112l-46 10 46 12z" fill="#2d2250" stroke="rgba(243,238,233,.3)"/><text x="286" y="64" class="qm" fill="#c8ff3d" font-size="54" font-style="italic" font-family="InstrSerif,Georgia,serif" text-anchor="middle">?</text><g class="brt"><use href="#p" x="104" y="88" width="50" height="112" style="color:#4a3e86"/></g><rect x="0" y="150" width="400" height="90" fill="url(#bm)" opacity=".18" class="fog"/></svg></div>
-          <h2 class="t1"><span class="ln"><span style="--d:1s">IS THIS WHERE</span></span><span class="ln"><span style="--d:2.6s">MY STORY ENDS?<i class="caret"></i></span></span></h2>
-          <p class="vo" dir="rtl" style="--d:4.8s">لكن كان جوايا سؤال... هل ده معناه إن الحلم انتهى؟ ولا ممكن أكتشف طريق تاني أكون فيه أنا فعلًا؟</p>
+          <h2 class="t1"><span class="ln"><span style="--d:1s">IS THIS WHERE</span></span><span class="ln"><span style="--d:1.8s">MY STORY ENDS?<i class="caret"></i></span></span></h2>
+          <p class="vo" dir="rtl" style="--d:2s">بس كان فيه سؤال: أنا رايح فين؟</p>
         </section>
 
-        <section class="sn e5"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><ellipse cx="200" cy="228" rx="150" ry="8" fill="#000" opacity=".45"/><g class="brt"><use href="#p" x="120" y="70" width="56" height="126" style="color:#c8ff3d"/></g><rect x="96" y="160" width="190" height="10" rx="3" fill="#2d2250"/><rect x="112" y="168" width="160" height="40" fill="#1b1430"/><rect x="190" y="132" width="44" height="28" rx="3" fill="#171028" stroke="#c8ff3d"/><ellipse cx="212" cy="112" rx="60" ry="40" fill="url(#gl)" opacity=".3" class="pl"/><g class="fl2"><rect x="256" y="34" width="86" height="54" rx="8" fill="#8b6cff"/><rect x="266" y="44" width="40" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="266" y="58" width="60" height="22" rx="5" fill="#0e0a18" opacity=".35"/></g><g class="fl2 b"><rect x="296" y="108" width="68" height="44" rx="8" fill="#c8ff3d"/><circle cx="318" cy="130" r="9" fill="#12110a"/></g><g class="fl2 c"><rect x="40" y="52" width="72" height="44" rx="8" fill="rgba(243,238,233,.12)" stroke="rgba(243,238,233,.4)"/><path d="M52 84l14-16 12 10 16-22" fill="none" stroke="#c8ff3d" stroke-width="2.5"/></g><path d="M236 98l16 7-7 3-3 8z" fill="#c8ff3d" class="fl2 b"/></svg><div class="photo" data-photo="../assets/film/first-design.jpg"></div></div>
-          <h2 class="t1"><span class="ln"><span style="--d:1.2s">THEN I DISCOVERED</span></span><span class="ln hi"><span style="--d:2.8s">DESIGN.</span></span></h2>
-          <p class="vo" dir="rtl" style="--d:3.8s">لحد ما اكتشفت التصميم... لقيت نفسي في عالم بقدر أحول فيه الأفكار لتجارب، وأفهم الناس، وأحل مشاكل حقيقية.</p>
-        </section>
+        <section class="sn ph mentor"><figure class="shot" style="--s:0s;--n:8s"><img class="bg" src="../assets/film/mentor.jpg" alt=""/><img class="fg" src="../assets/film/mentor.jpg" alt=""/></figure><h2 class="t1"><span class="ln"><span style="--d:.8s">ONE CLEAR GOAL.</span></span></h2><p class="vo" dir="rtl" style="--d:1.6s">في كورس الـ Career قابلت م. سيد الطويل... ساعدني أحدد هدفي وأبعد عن التشتت.</p></section>
+        <section class="sn rx"><div class="art"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><g class="ring" fill="none" stroke="#f3eee9" stroke-width="3"><polygon points="200,50 252,80 252,140 200,170 148,140 148,80"/><circle cx="200" cy="110" r="33"/></g><g class="ui"><rect x="155" y="12" width="90" height="206" rx="16" fill="#161027" stroke="#f3eee9" stroke-width="2"/><rect x="185" y="18" width="30" height="5" rx="2" fill="#f3eee9"/><rect x="165" y="48" width="70" height="56" rx="8" fill="#8b6cff"/><path d="M165 120h54M165 132h70M165 144h40" stroke="#b6afc9" stroke-width="5"/><rect x="165" y="184" width="70" height="20" rx="10" fill="#c8ff3d"/></g><circle class="atom" cx="200" cy="50" r="7" style="--x:-22px;--y:-18px" fill="#c8ff3d"/><circle class="atom" cx="252" cy="80" r="7" style="--x:-30px;--y:-12px" fill="#8b6cff"/><circle class="atom" cx="252" cy="140" r="7" style="--x:-32px;--y:14px" fill="#c8ff3d"/><circle class="atom" cx="200" cy="170" r="7" style="--x:0px;--y:42px" fill="#8b6cff"/><circle class="atom" cx="148" cy="140" r="7" style="--x:32px;--y:14px" fill="#c8ff3d"/><circle class="atom" cx="148" cy="80" r="7" style="--x:30px;--y:-12px" fill="#8b6cff"/><text class="eq" x="8" y="50" style="--d:2s">Observe → Research</text><text class="eq" x="8" y="110" style="--d:3.4s">Hypothesis → Wireframe</text><text class="eq" x="262" y="170" style="--d:4.8s">Experiment → Usability test</text></svg></div>
+<h2 class="t1"><span class="ln"><span style="--d:0.8s">THE REACTION.</span></span></h2><p class="t2"><span class="ln"><span style="--d:3s">CHEMISTRY → UI/UX DESIGN.</span></span></p>
+<p class="vo" dir="rtl" style="--d:2.5s">المعادلة ماتغيرتش: كنت بفهم المادة، وبقيت بفهم الإنسان.</p></section>
 
         <section class="sn e6">
           <div class="reel"><div class="fl"><span>Frame / <em id="inFr">Uns</em></span></div><div class="fr"><img src="../assets/images/project-uns.jpg" alt="" /><img src="../assets/images/project-learnverse.jpg" alt="" /><img src="../assets/images/project-mazaq.jpg" alt="" /><i class="nh h1"></i><i class="nh h2"></i><i class="nh h3"></i><i class="nh h4"></i></div></div>
-          <h2 class="words"><span style="--d:.6s">LEARNING.</span><span style="--d:4.3s">CREATING.</span><span style="--d:8s" class="last">GROWING.</span></h2>
-          <p class="vo" dir="rtl" style="--d:1.2s;--o:11.6s">بدأت أتعلم وأجرب وأشتغل على أفكار ومشاريع مختلفة... وكل خطوة كانت بتقربني أكتر من الشخص اللي عايز أكونه.</p>
+          <h2 class="words"><span style="--d:.6s">LEARNING.</span><span style="--d:2.6s">CREATING.</span><span style="--d:4.6s" class="last">GROWING.</span></h2>
+          <p class="vo" dir="rtl" style="--d:1s">مشروع ورا مشروع.</p>
         </section>
 
-        <section class="sn e7"><div class="art sun"><svg class="st" viewBox="0 0 400 240" aria-hidden="true"><circle cx="200" cy="150" r="96" fill="url(#sn)" class="pl"/><path d="M0 240V178q90-44 200-30t200 22v70z" fill="#0b0716"/><g class="brt"><use href="#p" x="176" y="74" width="48" height="108" style="color:#c8ff3d"/></g></svg></div>
-          <h2 class="t1"><span class="ln"><span style="--d:0.4s">THE PATH CHANGED.</span></span><span class="ln"><span style="--d:1.6s">THE DREAM DIDN&rsquo;T.</span></span></h2>
-          <p class="nm"><span class="ln"><span style="--d:3s">Mohammed Shyiboub Hedhed</span></span></p>
-          <p class="t2 jobt"><span class="ln"><span style="--d:3.8s">UI/UX DESIGNER</span></span></p>
-          <p class="slogan" style="--d:4.4s">DESIGNING MY OWN WAY.</p>
-          <p class="vo" dir="rtl" style="--d:1.2s;--o:6.3s">يمكن ماوصلتش للحلم اللي بدأته... لكن لقيت شغف يستاهل إني أكمل عشانه. أنا محمد شيبوب... ودي حكايتي. ولسه البداية.</p>
-          <p class="quote" style="--d:6.6s">The path wasn&rsquo;t what I planned, but it became something I truly love.</p>
-        </section>
+        <section class="sn e7"><div class="rew"><img src="../assets/images/project-mazaq.jpg" alt="" style="--i:0"/><img src="../assets/images/project-uns.jpg" alt="" style="--i:1"/><img src="../assets/film/mentor.jpg" alt="" style="--i:2"/><img src="../assets/film/savco-lab.jpg" alt="" style="--i:3"/><img src="../assets/film/savco-door.jpg" alt="" style="--i:4"/><img src="../assets/film/science.jpg" alt="" style="--i:5"/><b>◀◀ REWIND</b></div><div class="end"><figure><img src="../assets/images/profile.jpg" alt="Mohammed Shyiboub Hedhed"/></figure>
+<div class="credits"><p class="k" style="--d:3s">The path changed. The dream didn’t.</p>
+<h2 style="--d:3.8s">Mohammed<br/>Shyiboub Hedhed</h2><p class="role" style="--d:4.8s">UI/UX Designer</p>
+<p class="say" dir="rtl" style="--d:5.6s">أنا محمد شيبوب... الطريق اتغير، والحلم لأ.</p>
+<p class="from" style="--d:6.4s">B.Sc. Chemistry, now designing experiences</p>
+<div class="acts" style="--d:7.2s"><button class="btn pri" type="button" id="inEnter">View my work<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"/></svg></span></button><button class="btn out" type="button" id="inAgain">Replay the film</button></div></div></div></section>
 
-        <div class="fbar bot"><b id="inCount">01 / 07</b><div class="f-line"><i id="inLine"></i></div></div>
+        <div class="curtain"><i></i><i></i><div class="gate acts"><p>The Path I Didn’t Expect</p><button class="btn pri" type="button" id="inStart">Start<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"/></svg></span></button></div></div>
+        <div class="fbar bot"><b id="inCount">01 / 09</b><nav class="tl" id="inTl" aria-label="Film timeline"><button type="button">DREAM</button><button type="button">80.37%</button><button type="button">SCIENCE</button><button type="button">SAVCO</button><button type="button">WHY?</button><button type="button">GOAL</button><button type="button">UX</button><button type="button">WORK</button><button type="button">NOW</button></nav><div class="f-line"><i id="inLine"></i></div></div>
       </div>
     </div>
     <!-- ========== END: Intro ========== -->
@@ -944,8 +940,8 @@
     </footer>
     <!-- ========== END: Footer ========== -->
 
-    <script src="../js/main.js?v=20261220b"></script>
-    <script src="../js/pro.js?v=20261220b"></script>
-    <script src="../js/intro.js?v=20261220b"></script>
+    <script src="../js/main.js?v=20261221i"></script>
+    <script src="../js/pro.js?v=20261221i"></script>
+    <script src="../js/intro.js?v=20261221i"></script>
   </body>
 </html>

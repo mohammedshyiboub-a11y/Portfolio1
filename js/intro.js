@@ -11,7 +11,7 @@
   if (!root.classList.contains("intro-on")) return remove();
 
   function now0() { return (window.performance && performance.now) ? performance.now() : +new Date(); }
-  var S = [0, 9, 18, 28, 38, 50, 62], END = 72,
+  var S = [0, 9, 16, 22, 31, 37, 45, 53, 60], END = 74,
     scenes = [].slice.call(el.querySelectorAll(".sn")),
     cnt = document.getElementById("inCount"), tc = document.getElementById("inTc"),
     line = document.getElementById("inLine"), num = document.getElementById("inNum"), fr = document.getElementById("inFr"),
@@ -33,22 +33,25 @@
   }
   function scene(n) {
     cur = n;
+    [].forEach.call(el.querySelectorAll("#inTl button"), function (b, i) { b.className = i === n ? "now" : i < n ? "done" : ""; });
+    document.getElementById("inCam").textContent = ["CAM A, 35mm","CAM A, close-up","CAM B, wide","CAM B, dolly in","CAM A, 85mm","CAM C, portrait","CAM A, macro","CAM B, montage","CAM A, final take"][n];
     el.setAttribute("data-s", n + 1);
     scenes.forEach(function (s, i) { s.classList.toggle("on", i === n); });
-    cnt.textContent = pad(n + 1) + " / 07";
+    cnt.textContent = pad(n + 1) + " / 09";
   }
   function step(now) {
     if (leaving || !el) return;
     var dt = Math.max(0, (now - last) / 1000); last = now;
+    if (waiting) return;
     if (!document.hidden) t += Math.min(dt, 0.25);
     var n = 0; for (var i = 0; i < S.length; i++) if (t >= S[i]) n = i;
     if (n !== cur) scene(n);
     var lt = t - S[n];
     if (n === 1) { var k = Math.min(1, Math.max(0, (lt - 0.8) / 3.6)); num.textContent = (80.37 * (1 - Math.pow(1 - k, 3))).toFixed(2); }
-    if (n === 5) fr.textContent = lt >= 8.2 ? "Mazaq" : lt >= 4.5 ? "LearnVerse" : "Uns";
+    if (n === 7) fr.textContent = lt >= 4.6 ? "Mazaq" : lt >= 2.6 ? "LearnVerse" : "Uns";
     line.style.setProperty("--p", Math.min(1, t / END).toFixed(3));
-    var s = Math.floor(Math.min(t, END));
-    tc.textContent = (s >= 60 ? "01:" + pad(s - 60) : "00:" + pad(s)) + " / 01:12";
+    var s = Math.max(0, Math.floor(Math.min(t, END)));
+    tc.textContent = (s >= 60 ? "01:" + pad(s - 60) : "00:" + pad(s)) + " / 01:14";
     if (t >= END) leave();
   }
   /* main clock = requestAnimationFrame; the watchdog takes over if a device/webview throttles or pauses rAF */
@@ -62,6 +65,20 @@
     if (now0() - lastFrame > 400) step(now0());
   }, 250);
   document.addEventListener("visibilitychange", function () { el && el.classList.toggle("paused", document.hidden); });
+  [].forEach.call(el.querySelectorAll("#inTl button"), function (b, i) {
+    b.addEventListener("click", function () { t = S[i] + 0.01; el.classList.add("cut"); });
+  });
+  var en = document.getElementById("inEnter"), ag = document.getElementById("inAgain");
+  if (en) en.addEventListener("click", leave);
+  if (ag) ag.addEventListener("click", function () { t = 0; });
+  var waiting = true, go = document.getElementById("inStart");
+  clearTimeout(window.__introT); /* the visitor decides when the film starts */
+  function start() {
+    if (!waiting) return;
+    waiting = false; t = -1.5; last = now0();
+    el.classList.remove("wait"); el.classList.add("run");
+  }
+  if (go) { go.addEventListener("click", start); go.focus(); } else start();
   var sk = document.getElementById("inSkip"); if (sk) sk.addEventListener("click", leave);
   addEventListener("keydown", function (e) { if (e.key === "Escape") leave(); });
   raf(loop);
