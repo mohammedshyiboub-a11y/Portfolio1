@@ -476,6 +476,9 @@ html[lang="ar"] .sh h2.big {
 }
 .allw {
   margin-top: clamp(32px, 5vw, 64px);
+  display: flex;
+  justify-content: center;
+  text-align: center;
 }
 .svc {
   margin-top: clamp(40px, 6vw, 72px);

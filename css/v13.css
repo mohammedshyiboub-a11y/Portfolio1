@@ -44,6 +44,18 @@
   html[lang="ar"] .name{--nm:clamp(2.4rem,5.6vw,4.8rem)!important;line-height:1.25}}
 .role-row,.cta{justify-content:center}
 .lead{margin-inline:auto;text-wrap:balance}
+/* Desktop hero: text and photo side by side (text on the start side, photo on the end side) */
+@media(min-width:900px){
+  .hero{text-align:start}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"avail art" "copy art";grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;column-gap:clamp(32px,5vw,80px);row-gap:clamp(14px,2.4vh,26px)}
+  .hero-in>.avail{grid-area:avail;align-self:end}
+  .hero-in>.hero-art{grid-area:art;order:0;width:min(100%,420px);justify-self:center;align-self:center}
+  .hero-in>.hero-copy{grid-area:copy;align-self:start;align-items:flex-start;margin-inline:0;max-width:none;width:100%}
+  .hero-copy .name{text-align:start;margin-block-start:0;--nm:clamp(2.4rem,4.6vw,4.8rem)!important}
+  html[lang="ar"] .hero-copy .name{--nm:clamp(2.3rem,4.4vw,4.2rem)!important}
+  .hero-copy .role-row,.hero-copy .cta{justify-content:flex-start}
+  .hero-copy .lead{margin-inline:0;text-wrap:pretty}
+}
 .stats{width:100%}
 .stats li{text-align:center}
 .stats .lab{margin-inline:auto}
