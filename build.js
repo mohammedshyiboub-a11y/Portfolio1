@@ -71,7 +71,7 @@ function seoHead(L) {
     c = cfg[L],
     other = L === "en" ? "ar" : "en";
   const img = site + "/assets/images/profile.jpg";
-  const knows = [].concat(D.skills[0].items, D.tech[0].items, D.tech[1].items);
+  const knows = [].concat(...D.skills.map((g) => g.items));
   const personId = url.en + "#person";
   const graph = [
     {
@@ -198,27 +198,21 @@ function page(L) {
     if (!h.includes(needle)) throw new Error("Missing container #" + id);
     h = h.replace(needle, `id="${id}">${html}</div>`);
   };
-  fill("tl", D.experience.map((x, i) => item(x, L, base, D.ui, i)).join(""));
   fill(
     "sk",
     D.skills
-      .map(
-        (g, gi) =>
-          `<div class="skg${gi === 0 ? " main" : ""} rv"><h3>${esc(g.title)}</h3><ul class="chips">${g.items.map((s, i) => `<li${i < (g.core || 0) ? ' class="pr"' : ""}>${esc(s)}</li>`).join("")}</ul></div>`,
-      )
-      .join(""),
-  );
-  fill(
-    "tk",
-    D.tech
-      .map(
-        (g) =>
-          `<div class="skg rv"><h3>${esc(g.title)}</h3><ul class="chips">${g.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`,
-      )
+      .map((g, gi) => {
+        const ic = [
+          '<path d="M3 3h10v10H3zM3 6.5h10M6.5 3v10"/>',
+          '<path d="M6 4L2 8l4 4M10 4l4 4-4 4"/>',
+          '<rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12.5h2"/>',
+        ][gi % 3];
+        return `<div class="skg sf${gi === 0 ? " main" : ""} rv"><h3 class="sf-n"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${esc(g.title)}</span><em aria-hidden="true">${g.items.length}</em></h3><i class="hd a" aria-hidden="true"></i><i class="hd b" aria-hidden="true"></i><i class="hd c" aria-hidden="true"></i><i class="hd d" aria-hidden="true"></i><ul class="chips">${g.items.map((s, i) => `<li${i < (g.core || 0) ? ' class="pr"' : ""}>${esc(s)}</li>`).join("")}</ul><p class="sf-f" aria-hidden="true">Auto layout · gap 10</p></div>`;
+      })
       .join(""),
   );
   /* skills marquee (decorative, duplicated so the loop has no gap) */
-  const mqItems = D.skills[0].items.concat(D.skills[1].items);
+  const mqItems = [].concat(...D.skills.map((g) => g.items));
   const mqSet = mqItems.map((x) => `<span>${esc(x)}</span><b class="dt"></b>`).join("");
   fill("mq", mqSet + mqSet);
   const mqSet2 = mqItems.slice().reverse().map((x) => `<span>${esc(x)}</span><b>●</b>`).join("");

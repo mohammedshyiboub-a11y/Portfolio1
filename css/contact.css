@@ -1,0 +1,45 @@
+/* Contact: one button, three icons */
+.ct{max-width:560px;margin:0 auto;padding:clamp(32px,6vw,56px) 24px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sf);border:1px solid var(--ln);border-radius:28px;box-shadow:var(--shadow)}
+:root[data-theme="light"] .ct{background:#fff}
+.ct>.btn{min-height:60px}
+.ct-or{display:flex;align-items:center;gap:14px;width:100%;margin:32px 0 24px;color:var(--tx2);font-size:.95rem}
+.ct-or::before,.ct-or::after{content:"";flex:1;height:1px;background:var(--ln)}
+.ct-ic{display:flex;justify-content:center;gap:clamp(20px,6vw,40px)}
+.ct-ic a{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:72px;color:var(--tx2);text-decoration:none;font-size:.85rem}
+.ct-ic i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--ln2);color:var(--tx);transition:background .2s,color .2s,border-color .2s}
+.ct-ic a:hover i,.ct-ic a:focus-visible i{background:#c8ff3d;border-color:#c8ff3d;color:#12110a}
+.ct-ic a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:12px}
+
+/* Yellow buttons in light mode too */
+:root[data-theme="light"]{--btn:#c8ff3d;--btn-tx:#12110a}
+:root[data-theme="light"] .btn.pri:hover{background:#b9f22a;color:#12110a}
+:root[data-theme="light"] .btn.pri:hover .ico{background:#12110a;color:#c8ff3d}
+
+/* Phone: centre everything */
+@media (max-width:760px){
+  main,footer,main p,main li,main h2,main h3,main h4,main dt,main dd,main summary{text-align:center}
+  .about .facts>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .about .facts :is(dt,dd){margin:0;text-align:center}
+  #sk .chips{justify-content:center;align-items:center;justify-items:center;align-content:center;margin-inline:auto;padding-inline:0}
+  #sk .chips li{align-self:center;margin-inline:0}
+}
+
+/* "Start a project": centred on all screens */
+#services .svc,.svc:has(>a[href="#contact"]){display:flex;justify-content:center;align-items:center;width:100%;grid-column:1/-1}
+.svc>a.btn[href="#contact"]{margin-inline:auto}
+
+/* Booking card as a selected design frame */
+.ct{position:relative;max-width:680px;border:1.5px solid #c8ff3d;border-radius:4px}
+:root[data-theme="light"] .ct{border-color:#8b6cff}
+.ct .h{position:absolute;width:11px;height:11px;background:var(--sf2);border:1.5px solid #c8ff3d}
+:root[data-theme="light"] .ct .h{border-color:#8b6cff}
+.ct .a{top:-6px;left:-6px}.ct .b{top:-6px;right:-6px}.ct .c{bottom:-6px;left:-6px}.ct .d{bottom:-6px;right:-6px}
+.ct-tab{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 14px;border-radius:6px;background:#c8ff3d;color:#12110a;font-size:.8rem;font-weight:700}
+.ct h3{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.35;margin:8px 0 14px;max-width:18ch;text-wrap:balance}
+.ct .ct-l{margin:0 0 22px;max-width:46ch;color:var(--tx2);line-height:1.85}
+.ct ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0 0 30px;padding:0}
+.ct li{padding:6px 14px;border:1px solid var(--ln2);border-radius:999px;font-size:.85rem}
+.ct li::before{content:"◆";color:#8b6cff;margin-inline-end:8px;font-size:.7em}
+.ct-you{display:flex;align-items:flex-start;align-self:center;margin:-4px 0 0;transform:translateX(-70px)}
+.ct-you b{margin-top:12px;padding:1px 10px;border-radius:6px;background:#8b6cff;color:#140f1f;font-size:.75rem}
+.ct-or{margin-top:20px}
