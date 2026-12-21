@@ -19,7 +19,7 @@
           seen = false;
         d.classList.add("js");
         try {
-          var s = localStorage.getItem("theme3");
+          var s = localStorage.getItem("theme4");
           if (s === "light" || s === "dark") t = s;
         } catch (e) {}
         d.setAttribute("data-theme", t);
@@ -53,7 +53,7 @@
     <link rel="stylesheet" href="{{BASE}}css/pro.css?v=20261221i" />
     <link rel="stylesheet" href="{{BASE}}css/v13.css?v=20261221i" />
         <link rel="stylesheet" href="{{BASE}}css/film.css?v=20261221i" />
-        <link rel="stylesheet" href="{{BASE}}css/contact.css?v=20261221n" />
+        <link rel="stylesheet" href="{{BASE}}css/contact.css?v=20261221p" />
 
     <noscript
       ><style>
@@ -352,7 +352,7 @@
             <svg class="fd fd-f" viewBox="0 0 150 110"><text x="4" y="76" class="aa">Aa</text><path class="dr" pathLength="1" d="M0 30h150M0 80h150M0 96h150"/><text x="4" y="106" class="fd-t">Inter · 700 / 64</text></svg>
             <svg class="fd fd-g" viewBox="0 0 160 40"><path class="dr" pathLength="1" d="M4 20h152M4 12v16M156 12v16"/><rect x="62" y="9" width="36" height="22" rx="11" class="pill"/><text x="80" y="24" text-anchor="middle" class="fd-t m">24</text></svg>
             <i class="sel"></i>
-            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Mohammed</em></span>
+            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Shyiboub</em></span>
             <span class="cur c2"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Developer</em></span>
           </div>
         </div>
@@ -366,7 +366,7 @@
             <div class="portrait hx" id="portrait">
               <div class="hx-label" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                <b>Mohammed</b><em data-i="role"></em>
+                <b>Shyiboub</b><em data-i="role"></em>
               </div>
               <div class="hx-box">
                 <i class="hx-ol" aria-hidden="true"></i>
@@ -729,24 +729,22 @@
             <h2 data-i="dT"></h2>
           </div>
 
-          <article class="aw rv">
-            <div class="aw-fr">
-              <span class="aw-tag"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-trophy" /></svg><span data-i="gK"></span></span>
-              <div class="aw-art">
-                <i class="hd a"></i><i class="hd b"></i><i class="hd c"></i><i class="hd d"></i>
-                <img
-                  src="{{BASE}}assets/images/gdg-award.jpg"
-                  alt="{{ui:altAward}}"
-                  width="1440"
-                  height="1080"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <span class="aw-size">1440 × 1080</span>
+          <article class="win rv">
+            <p class="win-bg" dir="ltr" aria-hidden="true">WINNER</p>
+            <div class="win-art">
+              <div class="win-ph"><img src="{{BASE}}assets/images/gdg-award.jpg" alt="{{ui:altAward}}" width="1440" height="1080" loading="lazy" decoding="async" /></div>
+              <p class="win-tape" dir="ltr" aria-hidden="true">1ST PLACE ✦ UI/UX DESIGN ✦ G-CAMP 2026</p>
+              <svg class="win-seal" viewBox="0 0 120 120" aria-hidden="true" direction="ltr">
+                <circle cx="60" cy="60" r="60" fill="#c8ff3d"/>
+                <g class="spin"><path id="winring" d="M60 14a46 46 0 1 1-.1 0" fill="none"/><text font-size="11.5" font-weight="700" fill="#12110a"><textPath href="#winring" textLength="286">DESIGN COMPETITION ✦ WINNER ✦</textPath></text></g>
+                <text x="60" y="73" text-anchor="middle" font-size="38" font-weight="800" fill="#12110a">#1</text>
+              </svg>
             </div>
-            <h3 data-i="gT"></h3>
-            <p class="aw-d" data-i="gD"></p>
+            <div class="win-tx">
+              <h3 data-i="winA"></h3>
+              <p class="win-sub" data-i="winB"></p>
+              <p class="win-d" data-i="gD"></p>
+            </div>
           </article>
         </div>
       </section>

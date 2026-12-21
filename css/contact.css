@@ -43,3 +43,26 @@
 .ct-you{display:flex;align-items:flex-start;align-self:center;margin:-4px 0 0;transform:translateX(-70px)}
 .ct-you b{margin-top:12px;padding:1px 10px;border-radius:6px;background:#8b6cff;color:#140f1f;font-size:.75rem}
 .ct-or{margin-top:20px}
+
+/* Achievement: designer poster */
+.win{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,80px);align-items:center;max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) 0 40px}
+.win .win-bg{position:absolute;z-index:-1;top:-8px;left:50%;transform:translateX(-50%);margin:0;font:800 clamp(5rem,19vw,15rem)/1 "Bricolage",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--ln2);pointer-events:none;white-space:nowrap}
+.win-art{position:relative}
+.win-ph{transform:rotate(-4deg);border-radius:18px;box-shadow:14px 14px 0 #8b6cff,var(--shadow);transition:transform .4s,box-shadow .4s}
+.win-art:hover .win-ph{transform:rotate(0);box-shadow:8px 8px 0 #c8ff3d,var(--shadow)}
+.win-ph img{display:block;width:100%;height:auto;border-radius:18px}
+.win .win-tape{position:absolute;left:-3%;right:-3%;bottom:8%;margin:0;padding:9px 0;overflow:hidden;white-space:nowrap;text-align:center;transform:rotate(3deg);background:#c8ff3d;color:#12110a;font:800 clamp(.62rem,1.5vw,.95rem)/1.4 "Bricolage",sans-serif}
+.win-seal{position:absolute;width:clamp(92px,13vw,140px);top:-48px;right:-20px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));font-family:"Bricolage",sans-serif}
+.win-seal .spin{transform-origin:60px 60px;animation:winspin 16s linear infinite}
+@keyframes winspin{to{transform:rotate(360deg)}}
+.win-tx{text-align:start}
+.win .win-tx h3{margin:0;font-family:var(--disp);font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.2;color:var(--acc)}
+.win .win-sub{margin:6px 0 18px;font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;color:var(--tx)}
+.win .win-d{margin:0;padding-top:18px;border-top:1px dashed var(--ln2);color:var(--tx2);line-height:1.8}
+@media (max-width:760px){
+  .win{grid-template-columns:1fr;gap:40px;padding-top:80px}
+  .win .win-tx,.win .win-tx>*{text-align:center}
+  .win-art{margin-inline:12px}
+  .win-seal{right:-10px;top:-52px}
+}
+@media (prefers-reduced-motion:reduce){.win-seal .spin{animation:none}.win-ph{transition:none}}

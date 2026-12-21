@@ -45,7 +45,7 @@
       }
       root.setAttribute("data-theme", t);
       try {
-        localStorage.setItem("theme3", t);
+        localStorage.setItem("theme4", t);
       } catch (e) {}
       themeUI();
     });

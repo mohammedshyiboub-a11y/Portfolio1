@@ -19,7 +19,7 @@
           seen = false;
         d.classList.add("js");
         try {
-          var s = localStorage.getItem("theme3");
+          var s = localStorage.getItem("theme4");
           if (s === "light" || s === "dark") t = s;
         } catch (e) {}
         d.setAttribute("data-theme", t);
@@ -82,7 +82,7 @@
     <link rel="stylesheet" href="../css/pro.css?v=20261221i" />
     <link rel="stylesheet" href="../css/v13.css?v=20261221i" />
         <link rel="stylesheet" href="../css/film.css?v=20261221i" />
-        <link rel="stylesheet" href="../css/contact.css?v=20261221n" />
+        <link rel="stylesheet" href="../css/contact.css?v=20261221p" />
 
     <noscript
       ><style>
@@ -378,7 +378,7 @@
             <svg class="fd fd-f" viewBox="0 0 150 110"><text x="4" y="76" class="aa">Aa</text><path class="dr" pathLength="1" d="M0 30h150M0 80h150M0 96h150"/><text x="4" y="106" class="fd-t">Inter · 700 / 64</text></svg>
             <svg class="fd fd-g" viewBox="0 0 160 40"><path class="dr" pathLength="1" d="M4 20h152M4 12v16M156 12v16"/><rect x="62" y="9" width="36" height="22" rx="11" class="pill"/><text x="80" y="24" text-anchor="middle" class="fd-t m">24</text></svg>
             <i class="sel"></i>
-            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Mohammed</em></span>
+            <span class="cur c1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Shyiboub</em></span>
             <span class="cur c2"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3l16 8-7 2-2 7z"/></svg><em>Developer</em></span>
           </div>
         </div>
@@ -392,7 +392,7 @@
             <div class="portrait hx" id="portrait">
               <div class="hx-label" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 1.5v13M11.5 1.5v13M1.5 4.5h13M1.5 11.5h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                <b>Mohammed</b><em data-i="role">مصمم UI/UX</em>
+                <b>Shyiboub</b><em data-i="role">مصمم UI/UX</em>
               </div>
               <div class="hx-box">
                 <i class="hx-ol" aria-hidden="true"></i>
@@ -408,7 +408,7 @@
               <div class="hx-chip c1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-i="hxA">Auto layout</span></div>
               <div class="hx-chip c2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span data-i="hxP">لوحة الألوان</span></div>
               <div class="hx-chip c3" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></svg><span data-i="hxC">Component</span></div>
-              <span class="hx-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 3l16 8-7 2-2 7z"/></svg><em data-i="curTag">محمد</em></span>
+              <span class="hx-cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 3l16 8-7 2-2 7z"/></svg><em data-i="curTag">Shyiboub</em></span>
             </div>
           </div>
 
@@ -745,24 +745,22 @@
             <h2 data-i="dT">الإنجازات</h2>
           </div>
 
-          <article class="aw rv">
-            <div class="aw-fr">
-              <span class="aw-tag"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-trophy" /></svg><span data-i="gK">الفائز</span></span>
-              <div class="aw-art">
-                <i class="hd a"></i><i class="hd b"></i><i class="hd c"></i><i class="hd d"></i>
-                <img
-                  src="../assets/images/gdg-award.jpg"
-                  alt="محمد شيبوب يتسلّم شهادته في G-CAMP من GDG On Campus جامعة الزقازيق"
-                  width="1440"
-                  height="1080"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <span class="aw-size">1440 × 1080</span>
+          <article class="win rv">
+            <p class="win-bg" dir="ltr" aria-hidden="true">WINNER</p>
+            <div class="win-art">
+              <div class="win-ph"><img src="../assets/images/gdg-award.jpg" alt="محمد شيبوب يتسلّم شهادته في G-CAMP من GDG On Campus جامعة الزقازيق" width="1440" height="1080" loading="lazy" decoding="async" /></div>
+              <p class="win-tape" dir="ltr" aria-hidden="true">1ST PLACE ✦ UI/UX DESIGN ✦ G-CAMP 2026</p>
+              <svg class="win-seal" viewBox="0 0 120 120" aria-hidden="true" direction="ltr">
+                <circle cx="60" cy="60" r="60" fill="#c8ff3d"/>
+                <g class="spin"><path id="winring" d="M60 14a46 46 0 1 1-.1 0" fill="none"/><text font-size="11.5" font-weight="700" fill="#12110a"><textPath href="#winring" textLength="286">DESIGN COMPETITION ✦ WINNER ✦</textPath></text></g>
+                <text x="60" y="73" text-anchor="middle" font-size="38" font-weight="800" fill="#12110a">#1</text>
+              </svg>
             </div>
-            <h3 data-i="gT">المركز الأول، مسابقة تصميم UI/UX</h3>
-            <p class="aw-d" data-i="gD">Google Developer Groups On Campus، جامعة الزقازيق · 2026</p>
+            <div class="win-tx">
+              <h3 data-i="winA">المركز الأول</h3>
+              <p class="win-sub" data-i="winB">في مسابقة تصميم UI/UX</p>
+              <p class="win-d" data-i="gD">Google Developer Groups On Campus، جامعة الزقازيق · 2026</p>
+            </div>
           </article>
         </div>
       </section>
@@ -785,7 +783,7 @@
             <p class="ct-l" data-i="ctL">نبدأ بفهم عميلك، ونرسم رحلته، ونحوّل فكرتك لتصميم واضح تشوفه وتجرّبه قبل ما يتبرمج.</p>
             <ul><li data-i="ct1">فهم المستخدم</li><li data-i="ct2">رحلة بلا تعقيد</li><li data-i="ct3">نموذج قبل البرمجة</li></ul>
             <a class="btn pri" href="https://docs.google.com/forms/d/e/1FAIpQLSdVworCWtCeAs_3O94CinqpP8Xr_DWJwoKm2ClRRXfIGenmBQ/viewform?usp=header" target="_blank" rel="noopener"><span data-i="bkB">احجز ميتنج وابدأ مشروعك</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-ne" /></svg></span></a>
-            <span class="ct-you" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 3l16 8-7 2-2 7z" fill="#8b6cff"/></svg><b data-i="bkY">أنت</b></span>
+            <span class="ct-you" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 3l16 8-7 2-2 7z" fill="#8b6cff"/></svg><b data-i="bkY">Shyiboub</b></span>
             <p class="ct-or" data-i="xOr">أو تواصل معي مباشرة</p>
             <div class="ct-ic">
               <a href="https://wa.me/201095631734" target="_blank" rel="noopener" aria-label="واتساب"><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-wa" /></svg></i><span>واتساب</span></a>
