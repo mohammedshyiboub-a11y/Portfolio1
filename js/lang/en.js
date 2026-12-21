@@ -95,7 +95,7 @@ window.LANG.en = {
     sT: "Skills",
     sS: "Design first, backed by the Front-End and Flutter skills that make it buildable.",
     bkD: "Instead of guessing, we’ll pin down who your user is, what gets in their way and which first step will matter most.",
-    bkB: "Book a meeting, start your project",
+    bkB: "Book a meeting",
     f1Q: "Do I need a finished idea before we talk?",
     f1A: "No. Even a rough idea is enough. The meeting is for shaping it into steps.",
     f2Q: "What should I prepare?",

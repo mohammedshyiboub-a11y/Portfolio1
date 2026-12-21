@@ -1,0 +1,17 @@
+/* Intro: real photos only */
+.cam,.glyphs,.focus,.in-ring,.eqs,.bk{display:none!important}
+.sn.e1 .shot img,.sn.e2 .shot img,.sn.e4 .shot img{filter:grayscale(1) brightness(.55)}
+.sn.rx .shot img{filter:brightness(.65)}
+
+/* Hero: one moving cursor, calm background */
+.cur.c2,.hx-cur,.fgbg .sel,.fd-b,.fd-c,.fd-d,.fd-e,.fd-f,.fd-g{display:none!important}
+.hero-bg *:not(.cur){animation:none!important}
+.fgbg .fd{opacity:.16}
+.fgbg .fd .dr{stroke-dashoffset:0}
+html.go .hx-chip,html .hx .pcard{animation-iteration-count:1!important}
+html.go .hx-chip{animation:hxChip .7s 2.1s var(--ease) forwards!important}
+html.go .hx-scan{animation:hxScan1 1.7s .95s cubic-bezier(.6,.05,.2,1) forwards!important}
+.portrait,.portrait::before{animation:none!important}
+.cur.c1{display:block!important;z-index:2}
+@media(prefers-reduced-motion:reduce){.cur.c1{animation:none!important}}
+.hero>.cur.c1{pointer-events:none;z-index:4}
