@@ -1,8 +1,3 @@
-/* Intro: real photos only */
-.cam,.glyphs,.focus,.in-ring,.eqs,.bk{display:none!important}
-.sn.e1 .shot img,.sn.e2 .shot img,.sn.e4 .shot img{filter:grayscale(1) brightness(.55)}
-.sn.rx .shot img{filter:brightness(.65)}
-
 /* Hero: one moving cursor, calm background */
 .cur.c2,.hx-cur,.fgbg .sel,.fd-b,.fd-c,.fd-d,.fd-e,.fd-f,.fd-g{display:none!important}
 .hero-bg *:not(.cur){animation:none!important}
@@ -15,3 +10,8 @@ html.go .hx-scan{animation:hxScan1 1.7s .95s cubic-bezier(.6,.05,.2,1) forwards!
 .cur.c1{display:block!important;z-index:2}
 @media(prefers-reduced-motion:reduce){.cur.c1{animation:none!important}}
 .hero>.cur.c1{pointer-events:none;z-index:4}
+
+/* Hero cursor: always moving */
+.hero{position:relative}
+.hero>.cur.c1{animation:shyCur 10s ease-in-out infinite!important}
+@keyframes shyCur{0%,100%{left:12%;top:18%}25%{left:68%;top:30%}50%{left:56%;top:58%}75%{left:16%;top:44%}}
