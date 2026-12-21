@@ -151,9 +151,7 @@ html.go .hx-cur{animation:hxUp .5s 2.8s forwards,hxCur 12s 3s ease-in-out infini
 .cur em{color:inherit;background:none}
 .cur.c1 em{background:var(--acc);color:var(--hl-tx)}
 :root[data-theme="light"] .cur.c1 em{color:#fff}
-.cur.c2{color:#7c5cff}.cur.c2 em{background:#7c5cff;color:#fff}
 .cur.c1{animation:fdCur1 14s ease-in-out infinite}
-.cur.c2{animation:fdCur2 17s ease-in-out infinite}
 @keyframes fdDraw{0%{stroke-dashoffset:1}22%,72%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:-1.3}}
 @keyframes fdFade{0%,18%{opacity:0}30%,72%{opacity:.9}90%,100%{opacity:0}}
 @keyframes fdBar{0%,22%{transform:scaleY(0)}38%,72%{transform:scaleY(1)}90%,100%{transform:scaleY(0)}}
@@ -162,11 +160,10 @@ html.go .hx-cur{animation:hxUp .5s 2.8s forwards,hxCur 12s 3s ease-in-out infini
 @keyframes fdKnob{0%,35%{transform:translateX(0)}55%,92%{transform:translateX(30px)}100%{transform:translateX(0)}}
 @keyframes fdSel{0%{opacity:0;width:0;height:0}8%{opacity:1}45%{opacity:1;width:clamp(70px,10vw,150px);height:clamp(50px,7vw,100px)}70%{opacity:1;width:clamp(70px,10vw,150px);height:clamp(50px,7vw,100px)}80%,100%{opacity:0;width:clamp(70px,10vw,150px);height:clamp(50px,7vw,100px)}}
 @keyframes fdCur1{0%,100%{left:22%;top:34%}25%{left:30%;top:68%}50%{left:72%;top:26%}75%{left:64%;top:72%}}
-@keyframes fdCur2{0%,100%{left:78%;top:70%}30%{left:70%;top:34%}55%{left:28%;top:52%}80%{left:18%;top:22%}}
 @media(max-width:899px){
   .fd{opacity:.5}
   .fd-a{left:-6%;top:4%}.fd-b{right:-8%;top:8%}.fd-c{left:-8%;bottom:20%}.fd-d{right:-4%;bottom:6%}
-  .fd-e,.fd-f,.fd-g,.sel,.cur.c2{display:none}
+  .fd-e,.fd-f,.fd-g,.sel{display:none}
 }
 @media(max-width:520px){.fd{opacity:.34}.cur{display:none}}
 
