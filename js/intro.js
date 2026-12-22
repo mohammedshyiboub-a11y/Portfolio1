@@ -1,4 +1,4 @@
-/* intro.js - "The Path I Didn't Expect", a 72 second silent film.
+/* intro.js - "The Path I Didn't Expect", a 110 second silent film.
    English on screen, the Arabic voice-over is shown as captions. One clock drives everything:
    it picks the scene, the timecode, the progress line and the count-up of the result.
    Skip: button or Escape. ?intro=0 skips, ?intro=1 forces. Plays on every fresh load (not when switching EN/AR). */
@@ -11,19 +11,14 @@
   if (!root.classList.contains("intro-on")) return remove();
 
   function now0() { return (window.performance && performance.now) ? performance.now() : +new Date(); }
-  var S = [0, 9, 16, 22, 31, 37, 45, 53, 60], END = 74,
-    scenes = [].slice.call(el.querySelectorAll(".sn")),
+  var scenes = [].slice.call(el.querySelectorAll(".sn")), S = [], END = 0;
+  scenes.forEach(function (s) { S.push(END); END += +s.getAttribute("data-dur"); });
+  var
     cnt = document.getElementById("inCount"), tc = document.getElementById("inTc"),
     line = document.getElementById("inLine"), num = document.getElementById("inNum"), fr = document.getElementById("inFr"),
     t = (/[?&]at=(\d+)/.exec(location.search) || [0, 0])[1] * 1, last = now0(), cur = -1, leaving = false, lastFrame = now0();
 
-  /* optional real photos: a missing file simply keeps the drawn art */
-  [].forEach.call(el.querySelectorAll("[data-photo]"), function (p) {
-    var im = new Image();
-    im.onload = function () { p.style.backgroundImage = "url(" + im.src + ")"; p.parentNode.classList.add("has"); };
-    im.src = p.getAttribute("data-photo");
-  });
-
+  function clock(s) { return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function leave() {
     if (leaving || !el) return; leaving = true;
@@ -34,10 +29,13 @@
   function scene(n) {
     cur = n;
     [].forEach.call(el.querySelectorAll("#inTl button"), function (b, i) { b.className = i === n ? "now" : i < n ? "done" : ""; });
-    document.getElementById("inCam").textContent = ["CAM A, 35mm","CAM A, close-up","CAM B, wide","CAM B, dolly in","CAM A, 85mm","CAM C, portrait","CAM A, macro","CAM B, montage","CAM A, final take"][n];
+    document.getElementById("inCam").textContent = scenes[n].getAttribute("data-cam");
+    el.classList.toggle("warm", scenes[n].classList.contains("warm"));
+    el.classList.toggle("final", scenes[n].classList.contains("final"));
+    el.classList.toggle("low", scenes[n].classList.contains("numsc") || scenes[n].classList.contains("e4"));
     el.setAttribute("data-s", n + 1);
     scenes.forEach(function (s, i) { s.classList.toggle("on", i === n); });
-    cnt.textContent = pad(n + 1) + " / 09";
+    cnt.textContent = pad(n + 1) + " / " + pad(scenes.length);
   }
   function step(now) {
     if (leaving || !el) return;
@@ -47,11 +45,12 @@
     var n = 0; for (var i = 0; i < S.length; i++) if (t >= S[i]) n = i;
     if (n !== cur) scene(n);
     var lt = t - S[n];
-    if (n === 1) { var k = Math.min(1, Math.max(0, (lt - 0.8) / 3.6)); num.textContent = (80.37 * (1 - Math.pow(1 - k, 3))).toFixed(2); }
-    if (n === 7) fr.textContent = lt >= 4.6 ? "Mazaq" : lt >= 2.6 ? "LearnVerse" : "Uns";
+    if (scenes[n].classList.contains("numsc")) { var k = Math.min(1, Math.max(0, (lt - 0.8) / 3.6)); num.textContent = (80.37 * (1 - Math.pow(1 - k, 3))).toFixed(2); }
+    if (scenes[n].classList.contains("e6")) fr.textContent = lt >= 4.6 ? "Mazaq" : lt >= 2.6 ? "LearnVerse" : "Uns";
     line.style.setProperty("--p", Math.min(1, t / END).toFixed(3));
     var s = Math.max(0, Math.floor(Math.min(t, END)));
-    tc.textContent = (s >= 60 ? "01:" + pad(s - 60) : "00:" + pad(s)) + " / 01:14";
+    var tot = Math.floor(END);
+    tc.textContent = clock(s) + " / " + clock(tot);
     if (t >= END) leave();
   }
   /* main clock = requestAnimationFrame; the watchdog takes over if a device/webview throttles or pauses rAF */

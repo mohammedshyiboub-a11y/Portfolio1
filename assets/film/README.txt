@@ -1,5 +1,2 @@
-Optional real photos for the intro film (landscape or portrait, ~1200px):
-  result.jpg       - your Thanaweya result
-  faculty.jpg      - faculty / lab
-  first-design.jpg - your first design screen
-If a file is missing, the drawn artwork is used instead.
+Intro film images. Each scene is a <section> in template.html (data-dur = seconds, data-tl = timeline label).
+Replace a jpg here with the same name to change its picture, then run: node build.js

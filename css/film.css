@@ -6,9 +6,9 @@
 .intro{animation:inFail .01s linear 80s forwards}
 .film{--bar:clamp(46px,8vh,66px);--hi:#b6afc9;--fd:"Bricolage","Inter",system-ui,sans-serif;--fs:"InstrSerif",Georgia,serif;position:absolute;inset:0;background:#0e0a18;color:#f3eee9;overflow:hidden;direction:ltr;transition:opacity .4s}
 .intro.out .film{opacity:0}
-.intro[data-s="7"] .film,.intro[data-s="8"] .film,.intro[data-s="9"] .film,.intro[data-s="10"] .film{--hi:var(--lime)}
+.intro.warm .film{--hi:var(--lime)}
 .fglow{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,rgba(139,108,255,.13),transparent 70%);transition:opacity 2s}
-.intro[data-s="8"] .fglow,.intro[data-s="9"] .fglow,.intro[data-s="10"] .fglow{background:radial-gradient(60% 50% at 50% 40%,rgba(139,108,255,.3),transparent 70%),radial-gradient(40% 30% at 80% 90%,rgba(200,255,61,.14),transparent 70%)}
+.intro.warm .fglow{background:radial-gradient(60% 50% at 50% 40%,rgba(139,108,255,.3),transparent 70%),radial-gradient(40% 30% at 80% 90%,rgba(200,255,61,.14),transparent 70%)}
 .film::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite}
 @keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
@@ -158,9 +158,9 @@
 .bk{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90px 90px at 18% 72%,rgba(139,108,255,.22),transparent),radial-gradient(140px 140px at 82% 24%,rgba(200,255,61,.1),transparent),radial-gradient(70px 70px at 70% 80%,rgba(243,238,233,.08),transparent);animation:fy 11s ease-in-out infinite alternate}
 /* colour grade: cold + desaturated while hard, warm + vivid once design appears */
 .film{filter:saturate(.5) contrast(1.08) brightness(.95);transition:filter 2.5s,opacity .4s}
-.intro[data-s="4"] .film{filter:saturate(.35) contrast(1.12) brightness(.85)}
-.intro[data-s="7"] .film,.intro[data-s="8"] .film,.intro[data-s="9"] .film,.intro[data-s="10"] .film{filter:saturate(1.15) contrast(1.05)}
-.intro[data-s="10"] .fglow{background:radial-gradient(70% 55% at 50% 70%,rgba(200,255,61,.28),transparent 70%),radial-gradient(60% 50% at 50% 30%,rgba(139,108,255,.3),transparent 70%)}
+.intro.low .film{filter:saturate(.35) contrast(1.12) brightness(.85)}
+.intro.warm .film{filter:saturate(1.15) contrast(1.05)}
+.intro.final .fglow{background:radial-gradient(70% 55% at 50% 70%,rgba(200,255,61,.28),transparent 70%),radial-gradient(60% 50% at 50% 30%,rgba(139,108,255,.3),transparent 70%)}
 @media(prefers-reduced-motion:reduce){.rays,.dust,.bk,.brt,.fl2,.walk{animation:none}}
 
 /* lab, titration and reaction scenes */
@@ -254,7 +254,7 @@
 
 /* final poster */
 .sn.e7{padding:0}
-.intro[data-s="9"] .hud{opacity:0;visibility:hidden}
+.intro.final .hud{opacity:0;visibility:hidden}
 .end{position:absolute;inset:var(--bar) 0;background:#03060f;overflow:hidden;text-align:left}
 .end figure{position:absolute;margin:0;top:0;bottom:0;right:4%;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 68%,transparent);mask:radial-gradient(closest-side,#000 68%,transparent)}
 .end img{width:100%;height:100%;object-fit:cover;opacity:0}
@@ -293,3 +293,21 @@
 .gate p{margin:0;font:italic 400 clamp(1.8rem,6vw,3.6rem) var(--fs);color:#f6dfae;text-shadow:0 4px 24px #000}
 .gate .btn{width:auto}
 .run .gate{opacity:0;visibility:hidden}
+
+/* event scenes: real screenshots and words only */
+.film .sn.doc{justify-content:center;gap:2vh;padding:calc(var(--bar) + 6vh) 5vw calc(var(--bar) + 13vh)}
+.evcard{flex:1;min-height:0;width:min(92vw,900px);margin:0;position:relative;opacity:0}
+.evcard img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.on .evcard{animation:fade .8s .1s forwards,cam 12s ease-out forwards}
+.film .sn.doc .t1{font-size:clamp(1.5rem,4.4vw,3rem)}
+.film .sn.numsc,.film .sn.e4,.film .sn.rx{justify-content:center}
+.film .sn.abo{justify-content:center;gap:1.6vh;padding:calc(var(--bar) + 2vh) 6vw}
+.face{margin:0;flex:none;width:clamp(76px,15vh,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #e8c98a;box-shadow:0 0 50px rgba(232,201,138,.3)}
+.face img{width:100%;height:100%;object-fit:cover}
+.abo .t1{font-size:clamp(1.5rem,4.6vw,3.2rem)}
+.letter{max-width:min(88vw,720px);display:grid;gap:1.2vh;font:500 clamp(.88rem,2.2vh,1.2rem)/1.7 "PlexAR","Inter",system-ui,sans-serif}
+.letter p{margin:0;opacity:0}.on .letter p{animation:fade .9s var(--d) forwards}
+.letter .hi{color:#e8c98a}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:italic 600 clamp(1rem,2.6vw,1.5rem) var(--fs);color:#c8ff3d}
+.map li{opacity:0}.on .map li{animation:fade .8s var(--d) forwards}
+@media(max-height:480px){.abo .face{display:none}}
