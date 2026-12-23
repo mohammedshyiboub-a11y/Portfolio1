@@ -20,7 +20,7 @@ window.LANG.en = {
     hug: "UI/UX Designer",
     role: "UI/UX Designer",
     lead: "I turn user research into clear flows, wireframes and Figma prototypes that are practical to build.",
-    c1: "View my case studies",
+    c1: "View my case study",
     c2: "Let’s work together",
     c1s: "Case studies",
     aT: "About me",

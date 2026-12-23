@@ -16,7 +16,7 @@
   /* 1. the portrait is assembled from pixels as soon as the intro is gone */
   (function () {
     var box = document.querySelector(".hx-photo"), img = box && box.querySelector("img.col");
-    if (!img || calm) return;
+    if (!img || calm || matchMedia("(hover: none), (max-width: 820px)").matches) return;
     function run() {
       var w = box.clientWidth, h = box.clientHeight;
       if (!w || !img.naturalWidth) return;

@@ -99,3 +99,15 @@ html[lang="ar"] .ch-h{letter-spacing:0}html[lang="ar"] .ch-h em{font-style:norma
 .sec-wait { opacity: 0; }
 .sec-in { animation: secIn 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
 @keyframes secIn { from { opacity: 0; transform: translateY(24px); } }
+
+/* phones: keep motion light so scrolling and the intro stay smooth */
+@media (hover: none), (max-width: 820px) {
+  .fgbg, .hero > .cur, .hx-scan, .hx-cur, .grain, .dust, .rays, .flare, .fglow, .shot .bg { display: none !important; }
+  .intro .film { filter: none !important; }
+  *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .btn.pri, .btn.pri *, .btn.pri::before, .btn.pri::after, .portrait, .portrait::before { animation: none !important; }
+  .mq-track { animation: mqLite 30s linear infinite; }
+  .sec-in { animation-duration: 0.4s; }
+}
+@keyframes mqLite { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }

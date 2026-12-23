@@ -31,6 +31,7 @@
       b.classList.remove("sec-wait", "sec-in"); void b.offsetWidth; b.classList.add("sec-in");
     });
   }
+  if (matchMedia("(hover: none), (max-width: 820px)").matches) { texts.forEach(function (t) { t.w.forEach(function (s) { s.classList.add("lit"); }); }); return; }
   var heroIn = document.querySelector(".hero-in"), giant = document.querySelector(".giant");
   var icons = [].slice.call(document.querySelectorAll(".fl-i")), busy = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }

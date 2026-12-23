@@ -1,5 +1,6 @@
 /* pro.js - skills strip (always moving), service spotlight, project tilt, magnetic button. */
 (function(){"use strict";var d=document,r=d.documentElement,fine=matchMedia("(hover:hover)").matches;r.classList.add("pro-js");
+var lite=matchMedia("(hover: none), (max-width: 820px)").matches;
 /* ---- skills strip: two bands, opposite directions, faster while you scroll, pause on hover ---- */
 var bands=[].slice.call(d.querySelectorAll(".mq")).map(function(m,i){var t=m.querySelector(".mq-track");return{m:m,t:t,x:0,dir:i%2?1:-1,sp:i%2?70:95,hov:false,w:0}});
 bands.forEach(function(b){b.m.addEventListener("pointerenter",function(){b.hov=true});b.m.addEventListener("pointerleave",function(){b.hov=false})});
@@ -8,7 +9,7 @@ addEventListener("load",measure);addEventListener("resize",measure);measure();
 var last=performance.now(),sy=scrollY,v=0;
 function tick(now){var dt=Math.min(now-last,50)/1000;last=now;var n=scrollY;v+=(Math.min(Math.abs(n-sy),80)/10-v)*.12;sy=n;
 bands.forEach(function(b){if(!b.w)b.w=b.t.scrollWidth/2;if(!b.w)return;var k=b.hov?.15:1+v*1.6;b.x+=b.dir*b.sp*k*dt;if(b.x<=-b.w)b.x+=b.w;if(b.x>0)b.x-=b.w;b.t.style.transform="translate3d("+b.x.toFixed(2)+"px,0,0)"});requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
+if(!lite)requestAnimationFrame(tick);
 /* ---- reveal project images ---- */
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("pro-in");io.unobserve(x.target)}})},{threshold:.18});d.querySelectorAll(".case").forEach(function(c){io.observe(c)})}else d.querySelectorAll(".case").forEach(function(c){c.classList.add("pro-in")});
 if(!fine)return;
