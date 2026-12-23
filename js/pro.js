@@ -25,7 +25,7 @@ function at(el,dx,dy){var a=f.getBoundingClientRect(),b=el.getBoundingClientRect
 function pick(i,move){cur_i=i;ly.forEach(function(b,k){var on=k===i;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 pp.forEach(function(p,k){p.classList.toggle("on",k===i)});sc.forEach(function(g){g.classList.remove("on")});void f.offsetWidth;sc[i].classList.add("on");
 var t=ly[i].querySelector("b");lab.textContent=(t?t.textContent:"")+" / 400 × 250";
-if(move&&cur.offsetParent!==null){at(ly[i],ly[i].offsetWidth-34,ly[i].offsetHeight/2-4);setTimeout(function(){at(art,art.offsetWidth-24,art.offsetHeight-24)},900)}}
+if(move&&cur.offsetParent!==null){at(ly[i],ly[i].offsetWidth-(innerWidth<961?80:34),ly[i].offsetHeight/2-4);setTimeout(function(){at(art,art.offsetWidth-(innerWidth<961?96:24),art.offsetHeight-24)},900)}}
 ly.forEach(function(b,i){b.addEventListener("click",function(){pause=Date.now()+9000;pick(i,true)});b.addEventListener("mouseenter",function(){pause=Date.now()+9000;pick(i,false)});b.addEventListener("focus",function(){pause=Date.now()+9000;pick(i,false)})});
 if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(f);else vis=true;
 setTimeout(function(){pick(0,true)},300);
