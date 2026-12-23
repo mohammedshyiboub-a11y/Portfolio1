@@ -1,4 +1,4 @@
-/* flow.js - scroll-linked section transitions: content rises in, text lights up word by word */
+/* flow.js - scroll-linked section transitions: content fades in softly, text lights up word by word */
 (function () {
   "use strict";
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -12,6 +12,25 @@
       return s;
     }) };
   });
+  /* section transition: one soft fade-and-rise on first view, replayed on in-page link clicks */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var b = e.target.querySelector(":scope > .wrap");
+        b.classList.remove("sec-wait"); b.classList.add("sec-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    blocks.forEach(function (b) { b.classList.add("sec-wait"); io.observe(b.parentNode); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var s = a && a.getAttribute("href").length > 1 && document.getElementById(a.getAttribute("href").slice(1));
+      var b = s && s.querySelector(":scope > .wrap");
+      if (!b || blocks.indexOf(b) < 0) return;
+      b.classList.remove("sec-wait", "sec-in"); void b.offsetWidth; b.classList.add("sec-in");
+    });
+  }
   var heroIn = document.querySelector(".hero-in"), giant = document.querySelector(".giant");
   var icons = [].slice.call(document.querySelectorAll(".fl-i")), busy = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -19,13 +38,6 @@
     busy = false;
     var vh = innerHeight, y = scrollY;
     var end = document.documentElement.scrollHeight - vh - y < 4;
-    blocks.forEach(function (b) {
-      var r = b.parentNode.getBoundingClientRect();
-      var k = end ? 1 : clamp((vh - r.top) / (vh * 0.5));
-      var out = clamp(r.bottom / (vh * 0.45));
-      b.style.opacity = (Math.min(k, 0.25 + 0.75 * out)).toFixed(3);
-      b.style.transform = k < 1 ? "translate3d(0," + ((1 - k) * 90).toFixed(1) + "px,0) scale(" + (0.94 + 0.06 * k).toFixed(3) + ")" : "";
-    });
     texts.forEach(function (t) {
       var r = t.el.getBoundingClientRect(), k = end ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.42));
       var n = Math.round(k * t.w.length);

@@ -94,3 +94,8 @@ html[lang="ar"] .ch-h{letter-spacing:0}html[lang="ar"] .ch-h em{font-style:norma
 /* floating tool tiles stay in the margins beside the heading */
 .fl-i.a{left:8%;top:5%}.fl-i.b{right:8%;top:7%}.fl-i.c{left:22%;top:3%;bottom:auto;scale:.7}.fl-i.d{right:22%;top:11%;bottom:auto;scale:.7}
 @media(max-width:900px){.fl-i.c,.fl-i.d{display:none}.fl-i.a{left:4%}.fl-i.b{right:4%}}
+
+/* section transitions (js/flow.js) */
+.sec-wait { opacity: 0; }
+.sec-in { animation: secIn 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+@keyframes secIn { from { opacity: 0; transform: translateY(24px); } }

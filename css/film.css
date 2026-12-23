@@ -247,7 +247,7 @@
 .rew{position:absolute;inset:var(--bar) 0;z-index:3;background:#000;display:none}
 .on .rew{display:block;animation:fout .3s 2.5s forwards}
 .rew img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
-.on .rew img{animation:frame .4s calc(var(--i)*.4s)}
+.on .rew img{animation:frame .8s calc(var(--i)*.8s)}
 @keyframes frame{0%,99%{opacity:1;transform:translateX(0) skewX(-3deg)}50%{transform:translateX(14px)}}
 .rew b{position:absolute;top:44px;left:50%;translate:-50%;font:700 1.2rem var(--mono);text-shadow:0 0 8px #000}
 @media(prefers-reduced-motion:reduce){.slate,.count,.focus,.on .rew{display:none}}
