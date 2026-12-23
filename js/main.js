@@ -392,3 +392,19 @@
       });
     });
 })();
+
+/* playful entrance: cards hop into place once and headings get a drawn line (no fading) */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    var i = 0;
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty("--d", i++ * 90 + "ms");
+      e.target.classList.add("pop");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  [].forEach.call(document.querySelectorAll(".sh h2, .case, .card, .skg, .ach, .tl-i, .fm"), function (el) { io.observe(el); });
+})();
