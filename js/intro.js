@@ -11,6 +11,7 @@
   if (!root.classList.contains("intro-on")) return remove();
 
   function now0() { return (window.performance && performance.now) ? performance.now() : +new Date(); }
+  var SPEED = 1.35; /* plays the whole film faster, choreography unchanged */
   var scenes = [].slice.call(el.querySelectorAll(".sn")), S = [], END = 0;
   scenes.forEach(function (s) { S.push(END); END += +s.getAttribute("data-dur"); });
   var
@@ -41,15 +42,16 @@
     if (leaving || !el) return;
     var dt = Math.max(0, (now - last) / 1000); last = now;
     if (waiting) return;
-    if (!document.hidden) t += Math.min(dt, 0.25);
+    if (!document.hidden) t += Math.min(dt, 0.25) * SPEED;
+    if (el.getAnimations) el.getAnimations({ subtree: true }).forEach(function (a) { if (a.playbackRate !== SPEED) a.playbackRate = SPEED; });
     var n = 0; for (var i = 0; i < S.length; i++) if (t >= S[i]) n = i;
     if (n !== cur) scene(n);
     var lt = t - S[n];
     if (scenes[n].classList.contains("numsc")) { var k = Math.min(1, Math.max(0, (lt - 0.8) / 3.6)); num.textContent = (80.37 * (1 - Math.pow(1 - k, 3))).toFixed(2); }
     if (scenes[n].classList.contains("e6")) fr.textContent = lt >= 4.6 ? "Mazaq" : lt >= 2.6 ? "LearnVerse" : "Uns";
     line.style.setProperty("--p", Math.min(1, t / END).toFixed(3));
-    var s = Math.max(0, Math.floor(Math.min(t, END)));
-    var tot = Math.floor(END);
+    var s = Math.max(0, Math.floor(Math.min(t, END) / SPEED));
+    var tot = Math.floor(END / SPEED);
     tc.textContent = clock(s) + " / " + clock(tot);
     if (t >= END) leave();
   }
